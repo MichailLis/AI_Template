@@ -97,6 +97,33 @@ const detailAttempt = {
 describe('PublicLinksAttemptDetailDialog', () => {
   afterEach(cleanup);
 
+  it.each([
+    { loading: true, attempt: detailAttempt, message: 'Загрузка...' },
+    { loading: false, attempt: null, message: 'Не удалось получить детали прохождения.' },
+  ])(
+    'hides the profile and destructive action while showing $message',
+    ({ loading, attempt, message }) => {
+      render(
+        <PublicLinksAttemptDetailDialog
+          isOpen
+          detailView="answers"
+          detailAttempt={attempt}
+          isLoading={loading}
+          isRestartingAnalysis={false}
+          onClose={vi.fn()}
+          onRestartAnalysis={vi.fn()}
+          onRequestDelete={vi.fn()}
+          formatDateTime={(value) => value ?? '—'}
+          toPrettyJson={JSON.stringify}
+        />,
+      );
+
+      expect(screen.getByText(message)).toBeInTheDocument();
+      expect(screen.queryByText('Профиль участника')).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Удалить попытку' })).not.toBeInTheDocument();
+    },
+  );
+
   it('renders prof-orientation v3+ analysis in the student-facing Polus format', () => {
     render(
       <PublicLinksAttemptDetailDialog

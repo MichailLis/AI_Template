@@ -2,7 +2,6 @@ import { RotateCw } from 'lucide-react';
 
 import { PublicTestStudentAnalysisView } from '@/entities/public-test';
 import { getAttemptStatusLabel } from '@/shared/lib/attempt-status-labels';
-import { studentEducationLevelLabels, studentGenderLabels } from '@/shared/lib/public-test-labels';
 import { getQuestionTypeLabel } from '@/shared/lib/report-value-labels';
 import { adminClassNames, adminToneClassNames } from '@/shared/ui/admin-design-tokens';
 import { Badge } from '@/shared/ui/badge';
@@ -15,7 +14,10 @@ import {
   DialogTitle,
 } from '@/shared/ui/dialog';
 
-type AttemptDetailView = 'analysis' | 'answers';
+import { getAttemptDescriptionName, getAttemptProfileText } from '../lib/attempt-profile';
+
+import type { AttemptProfile } from '../lib/attempt-profile';
+import type { AttemptDetailView } from '../model/use-admin-public-links-stats-workspace.model';
 
 interface AttemptAnswer {
   questionId: number;
@@ -37,77 +39,17 @@ interface AttemptAnalysis {
   canRestart: boolean;
 }
 
-interface AttemptDetail {
+interface AttemptDetail extends AttemptProfile {
   attemptId: number;
   startedAt: string;
   finishedAt: string | null;
   expiresAt: string | null;
-  entryProfileMode: 'DEMOGRAPHIC' | 'ANONYMOUS' | 'EDUCATION' | 'EDUCATION_DEMOGRAPHIC';
   professionAtlasUrl: string | null;
-  studentName: string | null;
-  studentLastInitial: string | null;
-  studentMiddleInitial: string | null;
-  educationOrganization: string | null;
-  groupOrClass: string | null;
-  studentGender: 'MALE' | 'FEMALE' | null;
-  studentAge: number | null;
-  studentResidence: string | null;
-  studentEducationLevel:
-    | 'BASIC_GENERAL'
-    | 'SECONDARY_GENERAL'
-    | 'SECONDARY_SPECIAL'
-    | 'INCOMPLETE_HIGHER_FROM_YEAR_3'
-    | 'HIGHER'
-    | null;
   attemptNumber: number;
   status: string;
   analysis: AttemptAnalysis | null;
   answers: AttemptAnswer[];
 }
-
-const getAttemptDescriptionName = (attempt: AttemptDetail) => {
-  if (attempt.entryProfileMode === 'DEMOGRAPHIC') {
-    return 'Демографическая анкета';
-  }
-
-  if (attempt.entryProfileMode === 'EDUCATION_DEMOGRAPHIC') {
-    return attempt.studentName ?? 'Учебные данные + демографическая анкета';
-  }
-
-  return attempt.studentName ?? 'Анкета по учебным данным';
-};
-
-const getDemographicProfileParts = (attempt: AttemptDetail) => [
-  attempt.studentGender ? studentGenderLabels[attempt.studentGender] : null,
-  attempt.studentAge ? `${attempt.studentAge} лет` : null,
-  attempt.studentResidence,
-  attempt.studentEducationLevel ? studentEducationLevelLabels[attempt.studentEducationLevel] : null,
-];
-
-const getEducationProfileParts = (attempt: AttemptDetail) => [
-  attempt.studentName,
-  attempt.studentLastInitial && attempt.studentMiddleInitial
-    ? `${attempt.studentLastInitial}.${attempt.studentMiddleInitial}.`
-    : null,
-  attempt.educationOrganization,
-  attempt.groupOrClass,
-];
-
-const getAttemptProfileText = (attempt: AttemptDetail) => {
-  if (attempt.entryProfileMode === 'DEMOGRAPHIC') {
-    return getDemographicProfileParts(attempt).filter(Boolean).join(' • ');
-  }
-
-  const educationDetails = getEducationProfileParts(attempt);
-
-  if (attempt.entryProfileMode === 'EDUCATION_DEMOGRAPHIC') {
-    return [...educationDetails, ...getDemographicProfileParts(attempt)]
-      .filter(Boolean)
-      .join(' • ');
-  }
-
-  return educationDetails.filter(Boolean).join(' • ');
-};
 
 const getAttemptTimingItems = (
   attempt: AttemptDetail,
@@ -171,43 +113,142 @@ interface PublicLinksAttemptDetailDialogProps {
   onRequestDelete?: (attemptId: number) => void;
 }
 
-interface AttemptDeleteFooterProps {
-  attempt: AttemptDetail | null;
-  isLoading: boolean;
-  onRequestDelete?: (attemptId: number) => void;
+function AttemptAnswers({
+  answers,
+  formatDateTime,
+  toPrettyJson,
+}: Pick<PublicLinksAttemptDetailDialogProps, 'formatDateTime' | 'toPrettyJson'> & {
+  answers: AttemptAnswer[];
+}) {
+  return (
+    <div className="space-y-3">
+      {answers.length === 0 ? (
+        <p className={`text-sm ${adminClassNames.text.muted}`}>Ответы не найдены.</p>
+      ) : (
+        answers.map((answer) => (
+          <div
+            key={`${answer.questionId}-${answer.updatedAt}`}
+            className={adminClassNames.panel.compactCard}
+          >
+            <p className={`text-sm font-medium ${adminClassNames.text.heading}`}>
+              {answer.questionTitle}
+            </p>
+            <p className={`mt-1 text-xs ${adminClassNames.text.muted}`}>
+              #{answer.questionId} • {getQuestionTypeLabel(answer.questionType)} • изменён{' '}
+              {formatDateTime(answer.updatedAt)}
+            </p>
+            {/* Сырой ответ нужен только при разборе проблемы, поэтому он свернут. */}
+            <details className="mt-2">
+              <summary className={`cursor-pointer text-xs ${adminClassNames.text.muted}`}>
+                Технические данные ответа
+              </summary>
+              <pre className={`mt-2 ${adminClassNames.code.block}`}>
+                {toPrettyJson(answer.answerPayload)}
+              </pre>
+            </details>
+          </div>
+        ))
+      )}
+    </div>
+  );
 }
 
-/** Кнопка удаления внизу карточки: видна, когда карточка загружена и есть обработчик. */
-function AttemptDeleteFooter({ attempt, isLoading, onRequestDelete }: AttemptDeleteFooterProps) {
-  if (isLoading || !attempt || !onRequestDelete) {
-    return null;
+function AttemptContent({
+  detailView,
+  detailAttempt,
+  isLoading,
+  isRestartingAnalysis,
+  onRestartAnalysis,
+  formatDateTime,
+  toPrettyJson,
+  onRequestDelete,
+}: Omit<PublicLinksAttemptDetailDialogProps, 'isOpen' | 'onClose'>) {
+  if (isLoading) {
+    return <p className={`text-sm ${adminClassNames.text.muted}`}>Загрузка...</p>;
+  }
+
+  if (!detailAttempt) {
+    return (
+      <p className={`text-sm ${adminToneClassNames.danger.textAccent}`}>
+        Не удалось получить детали прохождения.
+      </p>
+    );
   }
 
   return (
-    <div className="mt-6 flex justify-end border-t border-admin-border pt-4">
-      <Button
-        type="button"
-        variant="destructive"
-        size="sm"
-        onClick={() => onRequestDelete(attempt.attemptId)}
-      >
-        Удалить попытку
-      </Button>
-    </div>
+    <>
+      <div className={adminClassNames.panel.compactCard}>
+        <p className={`text-sm font-medium ${adminClassNames.text.heading}`}>Профиль участника</p>
+        <p className={`mt-1 text-sm ${adminClassNames.text.muted}`}>
+          {getAttemptProfileText(detailAttempt) || '—'}
+        </p>
+        <dl className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
+          {getAttemptTimingItems(detailAttempt, formatDateTime).map((item) => (
+            <div key={item.label}>
+              <dt className={adminClassNames.text.kicker}>{item.label}</dt>
+              <dd className={`text-sm ${adminClassNames.text.heading}`}>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      {detailView === 'analysis' ? (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="outline">{getAttemptStatusLabel(detailAttempt.status)}</Badge>
+          </div>
+
+          {detailAttempt.status === 'IN_PROGRESS' && !detailAttempt.analysis ? (
+            <p className={`text-sm ${adminClassNames.text.muted}`}>
+              Прохождение не завершено: анализ появится после ответа на все вопросы.
+            </p>
+          ) : (
+            <>
+              <RestartAnalysisNotice
+                analysis={detailAttempt.analysis}
+                attemptId={detailAttempt.attemptId}
+                isRestarting={isRestartingAnalysis}
+                onRestart={onRestartAnalysis}
+              />
+              <PublicTestStudentAnalysisView
+                analysis={detailAttempt.analysis}
+                professionAtlasUrl={detailAttempt.professionAtlasUrl}
+                generatedAtLabel={`Сгенерировано: ${formatDateTime(
+                  detailAttempt.analysis?.generatedAt ?? null,
+                )}`}
+              />
+            </>
+          )}
+        </div>
+      ) : null}
+
+      {detailView === 'answers' ? (
+        <AttemptAnswers
+          answers={detailAttempt.answers}
+          formatDateTime={formatDateTime}
+          toPrettyJson={toPrettyJson}
+        />
+      ) : null}
+
+      {onRequestDelete ? (
+        <div className="mt-6 flex justify-end border-t border-admin-border pt-4">
+          <Button
+            type="button"
+            variant="destructive"
+            size="sm"
+            onClick={() => onRequestDelete(detailAttempt.attemptId)}
+          >
+            Удалить попытку
+          </Button>
+        </div>
+      ) : null}
+    </>
   );
 }
 
 export function PublicLinksAttemptDetailDialog({
   isOpen,
-  detailView,
-  detailAttempt,
-  isLoading,
-  isRestartingAnalysis,
   onClose,
-  onRestartAnalysis,
-  formatDateTime,
-  toPrettyJson,
-  onRequestDelete,
+  ...content
 }: PublicLinksAttemptDetailDialogProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
@@ -217,113 +258,18 @@ export function PublicLinksAttemptDetailDialog({
         <div className="max-h-[calc(100vh-2rem)] overflow-y-auto p-6 pr-10">
           <DialogHeader>
             <DialogTitle>
-              {detailView === 'analysis' ? 'Анализ студента' : 'Ответы студента'}
+              {content.detailView === 'analysis' ? 'Анализ студента' : 'Ответы студента'}
             </DialogTitle>
             <DialogDescription>
-              {detailAttempt
-                ? `${getAttemptDescriptionName(detailAttempt)} • прохождение #${
-                    detailAttempt.attemptNumber
+              {content.detailAttempt
+                ? `${getAttemptDescriptionName(content.detailAttempt)} • прохождение #${
+                    content.detailAttempt.attemptNumber
                   }`
                 : 'Загружаем данные прохождения...'}
             </DialogDescription>
           </DialogHeader>
 
-          {isLoading ? (
-            <p className={`text-sm ${adminClassNames.text.muted}`}>Загрузка...</p>
-          ) : null}
-
-          {!isLoading && !detailAttempt ? (
-            <p className={`text-sm ${adminToneClassNames.danger.textAccent}`}>
-              Не удалось получить детали прохождения.
-            </p>
-          ) : null}
-
-          {!isLoading && detailAttempt ? (
-            <div className={adminClassNames.panel.compactCard}>
-              <p className={`text-sm font-medium ${adminClassNames.text.heading}`}>
-                Профиль участника
-              </p>
-              <p className={`mt-1 text-sm ${adminClassNames.text.muted}`}>
-                {getAttemptProfileText(detailAttempt) || '—'}
-              </p>
-              <dl className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
-                {getAttemptTimingItems(detailAttempt, formatDateTime).map((item) => (
-                  <div key={item.label}>
-                    <dt className={adminClassNames.text.kicker}>{item.label}</dt>
-                    <dd className={`text-sm ${adminClassNames.text.heading}`}>{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ) : null}
-
-          {!isLoading && detailAttempt && detailView === 'analysis' ? (
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline">{getAttemptStatusLabel(detailAttempt.status)}</Badge>
-              </div>
-
-              {detailAttempt.status === 'IN_PROGRESS' && !detailAttempt.analysis ? (
-                <p className={`text-sm ${adminClassNames.text.muted}`}>
-                  Прохождение не завершено: анализ появится после ответа на все вопросы.
-                </p>
-              ) : (
-                <>
-                  <RestartAnalysisNotice
-                    analysis={detailAttempt.analysis}
-                    attemptId={detailAttempt.attemptId}
-                    isRestarting={isRestartingAnalysis}
-                    onRestart={onRestartAnalysis}
-                  />
-                  <PublicTestStudentAnalysisView
-                    analysis={detailAttempt.analysis}
-                    professionAtlasUrl={detailAttempt.professionAtlasUrl}
-                    generatedAtLabel={`Сгенерировано: ${formatDateTime(
-                      detailAttempt.analysis?.generatedAt ?? null,
-                    )}`}
-                  />
-                </>
-              )}
-            </div>
-          ) : null}
-
-          {!isLoading && detailAttempt && detailView === 'answers' ? (
-            <div className="space-y-3">
-              {detailAttempt.answers.length === 0 ? (
-                <p className={`text-sm ${adminClassNames.text.muted}`}>Ответы не найдены.</p>
-              ) : (
-                detailAttempt.answers.map((answer) => (
-                  <div
-                    key={`${answer.questionId}-${answer.updatedAt}`}
-                    className={adminClassNames.panel.compactCard}
-                  >
-                    <p className={`text-sm font-medium ${adminClassNames.text.heading}`}>
-                      {answer.questionTitle}
-                    </p>
-                    <p className={`mt-1 text-xs ${adminClassNames.text.muted}`}>
-                      #{answer.questionId} • {getQuestionTypeLabel(answer.questionType)} • изменён{' '}
-                      {formatDateTime(answer.updatedAt)}
-                    </p>
-                    {/* Сырой ответ нужен только при разборе проблемы, поэтому он свернут. */}
-                    <details className="mt-2">
-                      <summary className={`cursor-pointer text-xs ${adminClassNames.text.muted}`}>
-                        Технические данные ответа
-                      </summary>
-                      <pre className={`mt-2 ${adminClassNames.code.block}`}>
-                        {toPrettyJson(answer.answerPayload)}
-                      </pre>
-                    </details>
-                  </div>
-                ))
-              )}
-            </div>
-          ) : null}
-
-          <AttemptDeleteFooter
-            attempt={detailAttempt}
-            isLoading={isLoading}
-            onRequestDelete={onRequestDelete}
-          />
+          <AttemptContent {...content} />
         </div>
       </DialogContent>
     </Dialog>

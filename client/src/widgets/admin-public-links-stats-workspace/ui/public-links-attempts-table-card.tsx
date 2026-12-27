@@ -4,7 +4,6 @@ import {
 } from '@/shared/lib/analysis-result-kind-labels';
 import { getAttemptStatusLabel } from '@/shared/lib/attempt-status-labels';
 import { formatDurationSeconds } from '@/shared/lib/date-format';
-import { studentEducationLevelLabels, studentGenderLabels } from '@/shared/lib/public-test-labels';
 import { AdminDataTable } from '@/shared/ui/admin-data-table';
 import { adminBadgeClassNames, adminClassNames } from '@/shared/ui/admin-design-tokens';
 import { AdminPagination } from '@/shared/ui/admin-pagination';
@@ -15,16 +14,18 @@ import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import { TableCell } from '@/shared/ui/table';
 
+import { getAttemptProfileLines } from '../lib/attempt-profile';
 import { ATTEMPTS_LIMIT_OPTIONS } from '../model/use-admin-public-links-stats-workspace.model';
 
 import { LlmStatusBadge } from './llm-status-badge';
 
+import type { AttemptProfile } from '../lib/attempt-profile';
+import type { AttemptDetailView } from '../model/use-admin-public-links-stats-workspace.model';
+import type { AttemptsSortField } from '../model/use-analytics-attempts';
 import type { AdminDataTableSortDirection } from '@/shared/ui/admin-data-table';
 import type { ReactNode } from 'react';
 
-type AttemptDetailView = 'analysis' | 'answers';
-
-interface PublicAttemptRow {
+interface PublicAttemptRow extends AttemptProfile {
   attemptId: number;
   attemptNumber: number;
   status: string;
@@ -34,22 +35,6 @@ interface PublicAttemptRow {
 
   llmStatus?: string | null;
 
-  entryProfileMode: 'DEMOGRAPHIC' | 'ANONYMOUS' | 'EDUCATION' | 'EDUCATION_DEMOGRAPHIC';
-  studentName: string | null;
-  studentLastInitial: string | null;
-  studentMiddleInitial: string | null;
-  educationOrganization: string | null;
-  groupOrClass: string | null;
-  studentGender: 'MALE' | 'FEMALE' | null;
-  studentAge: number | null;
-  studentResidence: string | null;
-  studentEducationLevel:
-    | 'BASIC_GENERAL'
-    | 'SECONDARY_GENERAL'
-    | 'SECONDARY_SPECIAL'
-    | 'INCOMPLETE_HIGHER_FROM_YEAR_3'
-    | 'HIGHER'
-    | null;
   startedAt: string;
   finishedAt: string | null;
   expiresAt: string | null;
@@ -89,8 +74,6 @@ interface PublicLinksAttemptsTableCardProps {
   onSortChange: (field: AttemptsSortField) => void;
 }
 
-type AttemptsSortField = 'attemptNumber' | 'startedAt' | 'studentName';
-
 const getAttemptStatusBadgeClassName = (status: string) => {
   if (status === 'COMPLETED' || status === 'FINISHED') {
     return adminBadgeClassNames.success;
@@ -118,58 +101,6 @@ const getAnalysisResultBadgeClassName = (kind: string | null | undefined) =>
   analysisResultKindBadgeClassNames[getAnalysisResultKindTone(kind)] ??
   adminBadgeClassNames.neutral;
 
-const getAttemptProfilePrimary = (attempt: PublicAttemptRow) => {
-  if (attempt.entryProfileMode === 'DEMOGRAPHIC') {
-    return [
-      attempt.studentGender ? studentGenderLabels[attempt.studentGender] : null,
-      attempt.studentAge ? `${attempt.studentAge} лет` : null,
-    ]
-      .filter(Boolean)
-      .join(', ');
-  }
-
-  if (attempt.entryProfileMode === 'EDUCATION_DEMOGRAPHIC') {
-    return [attempt.studentName, attempt.studentAge ? `${attempt.studentAge} лет` : null]
-      .filter(Boolean)
-      .join(', ');
-  }
-
-  return attempt.studentName ?? '—';
-};
-
-const getAttemptProfileSecondary = (attempt: PublicAttemptRow) => {
-  if (attempt.entryProfileMode === 'DEMOGRAPHIC') {
-    return [
-      attempt.studentResidence,
-      attempt.studentEducationLevel
-        ? studentEducationLevelLabels[attempt.studentEducationLevel]
-        : null,
-    ]
-      .filter(Boolean)
-      .join(' • ');
-  }
-
-  const educationDetails = [
-    attempt.studentLastInitial && attempt.studentMiddleInitial
-      ? `${attempt.studentLastInitial}.${attempt.studentMiddleInitial}.`
-      : null,
-    attempt.educationOrganization,
-    attempt.groupOrClass,
-  ];
-
-  if (attempt.entryProfileMode === 'EDUCATION_DEMOGRAPHIC') {
-    educationDetails.push(
-      attempt.studentGender ? studentGenderLabels[attempt.studentGender] : null,
-      attempt.studentResidence,
-      attempt.studentEducationLevel
-        ? studentEducationLevelLabels[attempt.studentEducationLevel]
-        : null,
-    );
-  }
-
-  return educationDetails.filter(Boolean).join(' • ');
-};
-
 function AttemptRowCells({
   attempt,
   formatDateTime,
@@ -179,7 +110,7 @@ function AttemptRowCells({
   formatDateTime: (value: string | null) => string;
   onOpenAttemptDetails: (attemptId: number, view: AttemptDetailView) => void;
 }) {
-  const profileSecondary = getAttemptProfileSecondary(attempt);
+  const { primary, secondary } = getAttemptProfileLines(attempt);
 
   return (
     <>
@@ -204,12 +135,10 @@ function AttemptRowCells({
         </div>
       </TableCell>
       <TableCell className="min-w-40 max-w-44">
-        <p className={`truncate ${adminClassNames.text.heading}`}>
-          {getAttemptProfilePrimary(attempt) || '—'}
-        </p>
-        {profileSecondary ? (
-          <p className={`truncate text-xs ${adminClassNames.text.muted}`} title={profileSecondary}>
-            {profileSecondary}
+        <p className={`truncate ${adminClassNames.text.heading}`}>{primary || '—'}</p>
+        {secondary ? (
+          <p className={`truncate text-xs ${adminClassNames.text.muted}`} title={secondary}>
+            {secondary}
           </p>
         ) : null}
       </TableCell>
@@ -283,13 +212,16 @@ export function PublicLinksAttemptsTableCard({
   sortOrder,
   onSortChange,
 }: PublicLinksAttemptsTableCardProps) {
+  const sortable = (field: AttemptsSortField) => ({
+    onSort: () => onSortChange(field),
+    sortDirection: sortBy === field ? sortOrder : null,
+  });
   const columns = [
     {
       id: 'attempt',
       header: 'Попытка',
       className: 'whitespace-nowrap',
-      onSort: () => onSortChange('attemptNumber'),
-      sortDirection: sortBy === 'attemptNumber' ? sortOrder : null,
+      ...sortable('attemptNumber'),
     },
     { id: 'status', header: 'Статус', className: 'whitespace-nowrap' },
     { id: 'analysis', header: 'Анализ', className: 'whitespace-nowrap' },
@@ -297,16 +229,14 @@ export function PublicLinksAttemptsTableCard({
       id: 'student',
       header: 'Студент',
       className: 'min-w-44',
-      onSort: () => onSortChange('studentName'),
-      sortDirection: sortBy === 'studentName' ? sortOrder : null,
+      ...sortable('studentName'),
     },
     { id: 'result', header: 'Результат', className: 'min-w-36' },
     {
       id: 'started',
       header: 'Начало и время',
       className: 'whitespace-nowrap',
-      onSort: () => onSortChange('startedAt'),
-      sortDirection: sortBy === 'startedAt' ? sortOrder : null,
+      ...sortable('startedAt'),
     },
     { id: 'view', header: 'Ответы', className: 'min-w-24 text-right' },
   ];

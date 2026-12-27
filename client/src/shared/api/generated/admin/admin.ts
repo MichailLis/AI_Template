@@ -104,7 +104,12 @@ export const adminControllerGetOverview = (
 };
 
 export const getAdminControllerGetOverviewQueryKey = () => {
-  return [`/admin`] as const;
+  const queryKey = [`/admin`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminControllerGetOverview>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminControllerGetOverviewQueryOptions = <
@@ -128,7 +133,9 @@ export const getAdminControllerGetOverviewQueryOptions = <
     Awaited<ReturnType<typeof adminControllerGetOverview>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetOverview>>, TError>;
+  };
 };
 
 export type AdminControllerGetOverviewQueryResult = NonNullable<
@@ -156,7 +163,9 @@ export function useAdminControllerGetOverview<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetOverview>>, TError>;
+};
 /** @summary Get admin dashboard overview */
 export function useAdminControllerGetOverview<
   TData = Awaited<ReturnType<typeof adminControllerGetOverview>>,
@@ -177,7 +186,9 @@ export function useAdminControllerGetOverview<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetOverview>>, TError>;
+};
 /** @summary Get admin dashboard overview */
 export function useAdminControllerGetOverview<
   TData = Awaited<ReturnType<typeof adminControllerGetOverview>>,
@@ -190,7 +201,9 @@ export function useAdminControllerGetOverview<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetOverview>>, TError>;
+};
 /** @summary Get admin dashboard overview */
 export function useAdminControllerGetOverview<
   TData = Awaited<ReturnType<typeof adminControllerGetOverview>>,
@@ -203,11 +216,13 @@ export function useAdminControllerGetOverview<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetOverview>>, TError>;
+} {
   const queryOptions = getAdminControllerGetOverviewQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetOverview>>, TError>;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -228,7 +243,12 @@ export const adminControllerGetUsers = (
 };
 
 export const getAdminControllerGetUsersQueryKey = (params?: AdminControllerGetUsersParams) => {
-  return [`/admin/users`, ...(params ? [params] : [])] as const;
+  const queryKey = [`/admin/users`, ...(params ? [params] : [])] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminControllerGetUsers>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminControllerGetUsersQueryOptions = <
@@ -255,7 +275,7 @@ export const getAdminControllerGetUsersQueryOptions = <
     Awaited<ReturnType<typeof adminControllerGetUsers>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUsers>>, TError> };
 };
 
 export type AdminControllerGetUsersQueryResult = NonNullable<
@@ -284,7 +304,9 @@ export function useAdminControllerGetUsers<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUsers>>, TError>;
+};
 /** @summary List users for admin management */
 export function useAdminControllerGetUsers<
   TData = Awaited<ReturnType<typeof adminControllerGetUsers>>,
@@ -306,7 +328,9 @@ export function useAdminControllerGetUsers<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUsers>>, TError>;
+};
 /** @summary List users for admin management */
 export function useAdminControllerGetUsers<
   TData = Awaited<ReturnType<typeof adminControllerGetUsers>>,
@@ -320,7 +344,9 @@ export function useAdminControllerGetUsers<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUsers>>, TError>;
+};
 /** @summary List users for admin management */
 export function useAdminControllerGetUsers<
   TData = Awaited<ReturnType<typeof adminControllerGetUsers>>,
@@ -334,11 +360,13 @@ export function useAdminControllerGetUsers<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUsers>>, TError>;
+} {
   const queryOptions = getAdminControllerGetUsersQueryOptions(params, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUsers>>, TError>;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -809,7 +837,12 @@ export const adminControllerGetUserHistory = (
 };
 
 export const getAdminControllerGetUserHistoryQueryKey = (id: number) => {
-  return [`/admin/users/${id}/history`] as const;
+  const queryKey = [`/admin/users/${id}/history`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminControllerGetUserHistory>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminControllerGetUserHistoryQueryOptions = <
@@ -838,7 +871,7 @@ export const getAdminControllerGetUserHistoryQueryOptions = <
     enabled: id !== null && id !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof adminControllerGetUserHistory>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUserHistory>>, TError>;
   };
 };
 
@@ -868,7 +901,9 @@ export function useAdminControllerGetUserHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUserHistory>>, TError>;
+};
 /** @summary List recorded changes of a user account */
 export function useAdminControllerGetUserHistory<
   TData = Awaited<ReturnType<typeof adminControllerGetUserHistory>>,
@@ -890,7 +925,9 @@ export function useAdminControllerGetUserHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUserHistory>>, TError>;
+};
 /** @summary List recorded changes of a user account */
 export function useAdminControllerGetUserHistory<
   TData = Awaited<ReturnType<typeof adminControllerGetUserHistory>>,
@@ -904,7 +941,9 @@ export function useAdminControllerGetUserHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUserHistory>>, TError>;
+};
 /** @summary List recorded changes of a user account */
 export function useAdminControllerGetUserHistory<
   TData = Awaited<ReturnType<typeof adminControllerGetUserHistory>>,
@@ -918,11 +957,13 @@ export function useAdminControllerGetUserHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUserHistory>>, TError>;
+} {
   const queryOptions = getAdminControllerGetUserHistoryQueryOptions(id, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminControllerGetUserHistory>>, TError>;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -1035,7 +1076,12 @@ export const adminSettingsControllerGetAiProviderSettings = (
 };
 
 export const getAdminSettingsControllerGetAiProviderSettingsQueryKey = () => {
-  return [`/admin/settings/ai-provider`] as const;
+  const queryKey = [`/admin/settings/ai-provider`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminSettingsControllerGetAiProviderSettingsQueryOptions = <
@@ -1064,7 +1110,13 @@ export const getAdminSettingsControllerGetAiProviderSettingsQueryOptions = <
     Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
+      TError
+    >;
+  };
 };
 
 export type AdminSettingsControllerGetAiProviderSettingsQueryResult = NonNullable<
@@ -1096,7 +1148,13 @@ export function useAdminSettingsControllerGetAiProviderSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
+    TError
+  >;
+};
 /** @summary Get AI provider settings with a live connection check */
 export function useAdminSettingsControllerGetAiProviderSettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
@@ -1121,7 +1179,13 @@ export function useAdminSettingsControllerGetAiProviderSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
+    TError
+  >;
+};
 /** @summary Get AI provider settings with a live connection check */
 export function useAdminSettingsControllerGetAiProviderSettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
@@ -1138,7 +1202,13 @@ export function useAdminSettingsControllerGetAiProviderSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
+    TError
+  >;
+};
 /** @summary Get AI provider settings with a live connection check */
 export function useAdminSettingsControllerGetAiProviderSettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
@@ -1155,11 +1225,21 @@ export function useAdminSettingsControllerGetAiProviderSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
+    TError
+  >;
+} {
   const queryOptions = getAdminSettingsControllerGetAiProviderSettingsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetAiProviderSettings>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -1356,7 +1436,12 @@ export const adminSettingsControllerGetProfessionAtlasSettings = (
 };
 
 export const getAdminSettingsControllerGetProfessionAtlasSettingsQueryKey = () => {
-  return [`/admin/settings/profession-atlas`] as const;
+  const queryKey = [`/admin/settings/profession-atlas`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminSettingsControllerGetProfessionAtlasSettingsQueryOptions = <
@@ -1385,7 +1470,13 @@ export const getAdminSettingsControllerGetProfessionAtlasSettingsQueryOptions = 
     Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
+      TError
+    >;
+  };
 };
 
 export type AdminSettingsControllerGetProfessionAtlasSettingsQueryResult = NonNullable<
@@ -1418,7 +1509,13 @@ export function useAdminSettingsControllerGetProfessionAtlasSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
+    TError
+  >;
+};
 /** @summary Get profession atlas settings */
 export function useAdminSettingsControllerGetProfessionAtlasSettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
@@ -1443,7 +1540,13 @@ export function useAdminSettingsControllerGetProfessionAtlasSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
+    TError
+  >;
+};
 /** @summary Get profession atlas settings */
 export function useAdminSettingsControllerGetProfessionAtlasSettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
@@ -1460,7 +1563,13 @@ export function useAdminSettingsControllerGetProfessionAtlasSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
+    TError
+  >;
+};
 /** @summary Get profession atlas settings */
 export function useAdminSettingsControllerGetProfessionAtlasSettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
@@ -1477,11 +1586,21 @@ export function useAdminSettingsControllerGetProfessionAtlasSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
+    TError
+  >;
+} {
   const queryOptions = getAdminSettingsControllerGetProfessionAtlasSettingsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasSettings>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -1597,7 +1716,12 @@ export const adminSettingsControllerGetPrivacyPolicySettings = (
 };
 
 export const getAdminSettingsControllerGetPrivacyPolicySettingsQueryKey = () => {
-  return [`/admin/settings/privacy-policy`] as const;
+  const queryKey = [`/admin/settings/privacy-policy`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminSettingsControllerGetPrivacyPolicySettingsQueryOptions = <
@@ -1626,7 +1750,13 @@ export const getAdminSettingsControllerGetPrivacyPolicySettingsQueryOptions = <
     Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
+      TError
+    >;
+  };
 };
 
 export type AdminSettingsControllerGetPrivacyPolicySettingsQueryResult = NonNullable<
@@ -1658,7 +1788,13 @@ export function useAdminSettingsControllerGetPrivacyPolicySettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
+    TError
+  >;
+};
 /** @summary Get privacy policy settings */
 export function useAdminSettingsControllerGetPrivacyPolicySettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
@@ -1683,7 +1819,13 @@ export function useAdminSettingsControllerGetPrivacyPolicySettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
+    TError
+  >;
+};
 /** @summary Get privacy policy settings */
 export function useAdminSettingsControllerGetPrivacyPolicySettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
@@ -1700,7 +1842,13 @@ export function useAdminSettingsControllerGetPrivacyPolicySettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
+    TError
+  >;
+};
 /** @summary Get privacy policy settings */
 export function useAdminSettingsControllerGetPrivacyPolicySettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
@@ -1717,11 +1865,21 @@ export function useAdminSettingsControllerGetPrivacyPolicySettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
+    TError
+  >;
+} {
   const queryOptions = getAdminSettingsControllerGetPrivacyPolicySettingsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetPrivacyPolicySettings>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -1835,7 +1993,12 @@ export const adminSettingsControllerGetPublicRateLimitSettings = (
 };
 
 export const getAdminSettingsControllerGetPublicRateLimitSettingsQueryKey = () => {
-  return [`/admin/settings/public-rate-limit`] as const;
+  const queryKey = [`/admin/settings/public-rate-limit`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminSettingsControllerGetPublicRateLimitSettingsQueryOptions = <
@@ -1864,7 +2027,13 @@ export const getAdminSettingsControllerGetPublicRateLimitSettingsQueryOptions = 
     Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
+      TError
+    >;
+  };
 };
 
 export type AdminSettingsControllerGetPublicRateLimitSettingsQueryResult = NonNullable<
@@ -1897,7 +2066,13 @@ export function useAdminSettingsControllerGetPublicRateLimitSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
+    TError
+  >;
+};
 /** @summary Get rate limit for public test start and finish */
 export function useAdminSettingsControllerGetPublicRateLimitSettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
@@ -1922,7 +2097,13 @@ export function useAdminSettingsControllerGetPublicRateLimitSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
+    TError
+  >;
+};
 /** @summary Get rate limit for public test start and finish */
 export function useAdminSettingsControllerGetPublicRateLimitSettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
@@ -1939,7 +2120,13 @@ export function useAdminSettingsControllerGetPublicRateLimitSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
+    TError
+  >;
+};
 /** @summary Get rate limit for public test start and finish */
 export function useAdminSettingsControllerGetPublicRateLimitSettings<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
@@ -1956,11 +2143,21 @@ export function useAdminSettingsControllerGetPublicRateLimitSettings<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
+    TError
+  >;
+} {
   const queryOptions = getAdminSettingsControllerGetPublicRateLimitSettingsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetPublicRateLimitSettings>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -2074,7 +2271,12 @@ export const adminSettingsControllerGetProfessionAtlasCoverage = (
 };
 
 export const getAdminSettingsControllerGetProfessionAtlasCoverageQueryKey = () => {
-  return [`/admin/settings/profession-atlas/coverage`] as const;
+  const queryKey = [`/admin/settings/profession-atlas/coverage`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminSettingsControllerGetProfessionAtlasCoverageQueryOptions = <
@@ -2103,7 +2305,13 @@ export const getAdminSettingsControllerGetProfessionAtlasCoverageQueryOptions = 
     Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
+      TError
+    >;
+  };
 };
 
 export type AdminSettingsControllerGetProfessionAtlasCoverageQueryResult = NonNullable<
@@ -2136,7 +2344,13 @@ export function useAdminSettingsControllerGetProfessionAtlasCoverage<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
+    TError
+  >;
+};
 /** @summary Check profession atlas coverage for prof-orientation professions */
 export function useAdminSettingsControllerGetProfessionAtlasCoverage<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
@@ -2161,7 +2375,13 @@ export function useAdminSettingsControllerGetProfessionAtlasCoverage<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
+    TError
+  >;
+};
 /** @summary Check profession atlas coverage for prof-orientation professions */
 export function useAdminSettingsControllerGetProfessionAtlasCoverage<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
@@ -2178,7 +2398,13 @@ export function useAdminSettingsControllerGetProfessionAtlasCoverage<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
+    TError
+  >;
+};
 /** @summary Check profession atlas coverage for prof-orientation professions */
 export function useAdminSettingsControllerGetProfessionAtlasCoverage<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
@@ -2195,11 +2421,21 @@ export function useAdminSettingsControllerGetProfessionAtlasCoverage<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
+    TError
+  >;
+} {
   const queryOptions = getAdminSettingsControllerGetProfessionAtlasCoverageQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetProfessionAtlasCoverage>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -2219,7 +2455,12 @@ export const adminSettingsControllerGetBuildInfo = (
 };
 
 export const getAdminSettingsControllerGetBuildInfoQueryKey = () => {
-  return [`/admin/settings/build-info`] as const;
+  const queryKey = [`/admin/settings/build-info`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminSettingsControllerGetBuildInfoQueryOptions = <
@@ -2243,7 +2484,13 @@ export const getAdminSettingsControllerGetBuildInfoQueryOptions = <
     Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
+      TError
+    >;
+  };
 };
 
 export type AdminSettingsControllerGetBuildInfoQueryResult = NonNullable<
@@ -2275,7 +2522,13 @@ export function useAdminSettingsControllerGetBuildInfo<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
+    TError
+  >;
+};
 /** @summary Get the backend build identifier set when the image was built */
 export function useAdminSettingsControllerGetBuildInfo<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
@@ -2300,7 +2553,13 @@ export function useAdminSettingsControllerGetBuildInfo<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
+    TError
+  >;
+};
 /** @summary Get the backend build identifier set when the image was built */
 export function useAdminSettingsControllerGetBuildInfo<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
@@ -2317,7 +2576,13 @@ export function useAdminSettingsControllerGetBuildInfo<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
+    TError
+  >;
+};
 /** @summary Get the backend build identifier set when the image was built */
 export function useAdminSettingsControllerGetBuildInfo<
   TData = Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
@@ -2334,11 +2599,21 @@ export function useAdminSettingsControllerGetBuildInfo<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
+    TError
+  >;
+} {
   const queryOptions = getAdminSettingsControllerGetBuildInfoQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminSettingsControllerGetBuildInfo>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -2361,7 +2636,12 @@ export const adminAiUsageControllerGetSummary = (
 export const getAdminAiUsageControllerGetSummaryQueryKey = (
   params?: AdminAiUsageControllerGetSummaryParams,
 ) => {
-  return [`/admin/ai-usage/summary`, ...(params ? [params] : [])] as const;
+  const queryKey = [`/admin/ai-usage/summary`, ...(params ? [params] : [])] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminAiUsageControllerGetSummaryQueryOptions = <
@@ -2388,7 +2668,13 @@ export const getAdminAiUsageControllerGetSummaryQueryOptions = <
     Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>,
+      TError
+    >;
+  };
 };
 
 export type AdminAiUsageControllerGetSummaryQueryResult = NonNullable<
@@ -2417,7 +2703,9 @@ export function useAdminAiUsageControllerGetSummary<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>, TError>;
+};
 /** @summary AI provider usage since a given moment: calls, tokens and cost by purpose and model */
 export function useAdminAiUsageControllerGetSummary<
   TData = Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>,
@@ -2439,7 +2727,9 @@ export function useAdminAiUsageControllerGetSummary<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>, TError>;
+};
 /** @summary AI provider usage since a given moment: calls, tokens and cost by purpose and model */
 export function useAdminAiUsageControllerGetSummary<
   TData = Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>,
@@ -2453,7 +2743,9 @@ export function useAdminAiUsageControllerGetSummary<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>, TError>;
+};
 /** @summary AI provider usage since a given moment: calls, tokens and cost by purpose and model */
 export function useAdminAiUsageControllerGetSummary<
   TData = Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>,
@@ -2467,11 +2759,17 @@ export function useAdminAiUsageControllerGetSummary<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>, TError>;
+} {
   const queryOptions = getAdminAiUsageControllerGetSummaryQueryOptions(params, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminAiUsageControllerGetSummary>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -2491,7 +2789,12 @@ export const adminBackupsControllerGetOverview = (
 };
 
 export const getAdminBackupsControllerGetOverviewQueryKey = () => {
-  return [`/admin/backups`] as const;
+  const queryKey = [`/admin/backups`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminBackupsControllerGetOverviewQueryOptions = <
@@ -2515,7 +2818,13 @@ export const getAdminBackupsControllerGetOverviewQueryOptions = <
     Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
+      TError
+    >;
+  };
 };
 
 export type AdminBackupsControllerGetOverviewQueryResult = NonNullable<
@@ -2543,7 +2852,13 @@ export function useAdminBackupsControllerGetOverview<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
+    TError
+  >;
+};
 /** @summary List database backups and check whether backups are available */
 export function useAdminBackupsControllerGetOverview<
   TData = Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
@@ -2564,7 +2879,13 @@ export function useAdminBackupsControllerGetOverview<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
+    TError
+  >;
+};
 /** @summary List database backups and check whether backups are available */
 export function useAdminBackupsControllerGetOverview<
   TData = Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
@@ -2577,7 +2898,13 @@ export function useAdminBackupsControllerGetOverview<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
+    TError
+  >;
+};
 /** @summary List database backups and check whether backups are available */
 export function useAdminBackupsControllerGetOverview<
   TData = Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
@@ -2590,11 +2917,21 @@ export function useAdminBackupsControllerGetOverview<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
+    TError
+  >;
+} {
   const queryOptions = getAdminBackupsControllerGetOverviewQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminBackupsControllerGetOverview>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -3219,7 +3556,12 @@ export const adminBackupOperationControllerGetOperation = (
 };
 
 export const getAdminBackupOperationControllerGetOperationQueryKey = () => {
-  return [`/admin/backups/operation`] as const;
+  const queryKey = [`/admin/backups/operation`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminBackupOperationControllerGetOperationQueryOptions = <
@@ -3248,7 +3590,13 @@ export const getAdminBackupOperationControllerGetOperationQueryOptions = <
     Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
+      TError
+    >;
+  };
 };
 
 export type AdminBackupOperationControllerGetOperationQueryResult = NonNullable<
@@ -3280,7 +3628,13 @@ export function useAdminBackupOperationControllerGetOperation<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
+    TError
+  >;
+};
 /** @summary Get the state of a database restore (works during maintenance) */
 export function useAdminBackupOperationControllerGetOperation<
   TData = Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
@@ -3305,7 +3659,13 @@ export function useAdminBackupOperationControllerGetOperation<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
+    TError
+  >;
+};
 /** @summary Get the state of a database restore (works during maintenance) */
 export function useAdminBackupOperationControllerGetOperation<
   TData = Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
@@ -3322,7 +3682,13 @@ export function useAdminBackupOperationControllerGetOperation<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
+    TError
+  >;
+};
 /** @summary Get the state of a database restore (works during maintenance) */
 export function useAdminBackupOperationControllerGetOperation<
   TData = Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
@@ -3339,11 +3705,21 @@ export function useAdminBackupOperationControllerGetOperation<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
+    TError
+  >;
+} {
   const queryOptions = getAdminBackupOperationControllerGetOperationQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminBackupOperationControllerGetOperation>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -3364,7 +3740,12 @@ export const adminBackupDownloadControllerDownload = (
 };
 
 export const getAdminBackupDownloadControllerDownloadQueryKey = (token: string) => {
-  return [`/admin/backups/download/${token}`] as const;
+  const queryKey = [`/admin/backups/download/${token}`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAdminBackupDownloadControllerDownloadQueryOptions = <
@@ -3401,7 +3782,13 @@ export const getAdminBackupDownloadControllerDownloadQueryOptions = <
     Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
+      TError
+    >;
+  };
 };
 
 export type AdminBackupDownloadControllerDownloadQueryResult = NonNullable<
@@ -3434,7 +3821,13 @@ export function useAdminBackupDownloadControllerDownload<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
+    TError
+  >;
+};
 /** @summary Download a database backup by a one-time link */
 export function useAdminBackupDownloadControllerDownload<
   TData = Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
@@ -3460,7 +3853,13 @@ export function useAdminBackupDownloadControllerDownload<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
+    TError
+  >;
+};
 /** @summary Download a database backup by a one-time link */
 export function useAdminBackupDownloadControllerDownload<
   TData = Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
@@ -3478,7 +3877,13 @@ export function useAdminBackupDownloadControllerDownload<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
+    TError
+  >;
+};
 /** @summary Download a database backup by a one-time link */
 export function useAdminBackupDownloadControllerDownload<
   TData = Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
@@ -3496,11 +3901,21 @@ export function useAdminBackupDownloadControllerDownload<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
+    TError
+  >;
+} {
   const queryOptions = getAdminBackupDownloadControllerDownloadQueryOptions(token, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof adminBackupDownloadControllerDownload>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -3520,7 +3935,12 @@ export const analysisPromptsControllerListPrompts = (
 };
 
 export const getAnalysisPromptsControllerListPromptsQueryKey = () => {
-  return [`/admin/prompts`] as const;
+  const queryKey = [`/admin/prompts`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAnalysisPromptsControllerListPromptsQueryOptions = <
@@ -3544,7 +3964,13 @@ export const getAnalysisPromptsControllerListPromptsQueryOptions = <
     Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
+      TError
+    >;
+  };
 };
 
 export type AnalysisPromptsControllerListPromptsQueryResult = NonNullable<
@@ -3576,7 +4002,13 @@ export function useAnalysisPromptsControllerListPrompts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
+    TError
+  >;
+};
 /** @summary List analysis prompts and versions */
 export function useAnalysisPromptsControllerListPrompts<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
@@ -3601,7 +4033,13 @@ export function useAnalysisPromptsControllerListPrompts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
+    TError
+  >;
+};
 /** @summary List analysis prompts and versions */
 export function useAnalysisPromptsControllerListPrompts<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
@@ -3618,7 +4056,13 @@ export function useAnalysisPromptsControllerListPrompts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
+    TError
+  >;
+};
 /** @summary List analysis prompts and versions */
 export function useAnalysisPromptsControllerListPrompts<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
@@ -3635,11 +4079,21 @@ export function useAnalysisPromptsControllerListPrompts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
+    TError
+  >;
+} {
   const queryOptions = getAnalysisPromptsControllerListPromptsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof analysisPromptsControllerListPrompts>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -3750,7 +4204,12 @@ export const analysisPromptsControllerListTestQuestions = (
 };
 
 export const getAnalysisPromptsControllerListTestQuestionsQueryKey = () => {
-  return [`/admin/prompts/test-questions`] as const;
+  const queryKey = [`/admin/prompts/test-questions`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAnalysisPromptsControllerListTestQuestionsQueryOptions = <
@@ -3779,7 +4238,13 @@ export const getAnalysisPromptsControllerListTestQuestionsQueryOptions = <
     Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
+      TError
+    >;
+  };
 };
 
 export type AnalysisPromptsControllerListTestQuestionsQueryResult = NonNullable<
@@ -3811,7 +4276,13 @@ export function useAnalysisPromptsControllerListTestQuestions<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
+    TError
+  >;
+};
 /** @summary List test questions for prompt simulation */
 export function useAnalysisPromptsControllerListTestQuestions<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
@@ -3836,7 +4307,13 @@ export function useAnalysisPromptsControllerListTestQuestions<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
+    TError
+  >;
+};
 /** @summary List test questions for prompt simulation */
 export function useAnalysisPromptsControllerListTestQuestions<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
@@ -3853,7 +4330,13 @@ export function useAnalysisPromptsControllerListTestQuestions<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
+    TError
+  >;
+};
 /** @summary List test questions for prompt simulation */
 export function useAnalysisPromptsControllerListTestQuestions<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
@@ -3870,11 +4353,21 @@ export function useAnalysisPromptsControllerListTestQuestions<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
+    TError
+  >;
+} {
   const queryOptions = getAnalysisPromptsControllerListTestQuestionsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof analysisPromptsControllerListTestQuestions>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -3894,7 +4387,12 @@ export const analysisPromptsControllerGetPromptModels = (
 };
 
 export const getAnalysisPromptsControllerGetPromptModelsQueryKey = () => {
-  return [`/admin/prompts/models`] as const;
+  const queryKey = [`/admin/prompts/models`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAnalysisPromptsControllerGetPromptModelsQueryOptions = <
@@ -3922,7 +4420,13 @@ export const getAnalysisPromptsControllerGetPromptModelsQueryOptions = <
     Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
+      TError
+    >;
+  };
 };
 
 export type AnalysisPromptsControllerGetPromptModelsQueryResult = NonNullable<
@@ -3954,7 +4458,13 @@ export function useAnalysisPromptsControllerGetPromptModels<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
+    TError
+  >;
+};
 /** @summary Get available AI provider models */
 export function useAnalysisPromptsControllerGetPromptModels<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
@@ -3979,7 +4489,13 @@ export function useAnalysisPromptsControllerGetPromptModels<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
+    TError
+  >;
+};
 /** @summary Get available AI provider models */
 export function useAnalysisPromptsControllerGetPromptModels<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
@@ -3996,7 +4512,13 @@ export function useAnalysisPromptsControllerGetPromptModels<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
+    TError
+  >;
+};
 /** @summary Get available AI provider models */
 export function useAnalysisPromptsControllerGetPromptModels<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
@@ -4013,11 +4535,21 @@ export function useAnalysisPromptsControllerGetPromptModels<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
+    TError
+  >;
+} {
   const queryOptions = getAnalysisPromptsControllerGetPromptModelsQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof analysisPromptsControllerGetPromptModels>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -4306,7 +4838,12 @@ export const analysisPromptsControllerGetPromptHistory = (
 };
 
 export const getAnalysisPromptsControllerGetPromptHistoryQueryKey = (promptId: number) => {
-  return [`/admin/prompts/${promptId}/history`] as const;
+  const queryKey = [`/admin/prompts/${promptId}/history`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getAnalysisPromptsControllerGetPromptHistoryQueryOptions = <
@@ -4343,7 +4880,13 @@ export const getAnalysisPromptsControllerGetPromptHistoryQueryOptions = <
     Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
+      TError
+    >;
+  };
 };
 
 export type AnalysisPromptsControllerGetPromptHistoryQueryResult = NonNullable<
@@ -4376,7 +4919,13 @@ export function useAnalysisPromptsControllerGetPromptHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
+    TError
+  >;
+};
 /** @summary List recorded changes of an analysis prompt */
 export function useAnalysisPromptsControllerGetPromptHistory<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
@@ -4402,7 +4951,13 @@ export function useAnalysisPromptsControllerGetPromptHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
+    TError
+  >;
+};
 /** @summary List recorded changes of an analysis prompt */
 export function useAnalysisPromptsControllerGetPromptHistory<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
@@ -4420,7 +4975,13 @@ export function useAnalysisPromptsControllerGetPromptHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
+    TError
+  >;
+};
 /** @summary List recorded changes of an analysis prompt */
 export function useAnalysisPromptsControllerGetPromptHistory<
   TData = Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
@@ -4438,11 +4999,21 @@ export function useAnalysisPromptsControllerGetPromptHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
+    TError
+  >;
+} {
   const queryOptions = getAnalysisPromptsControllerGetPromptHistoryQueryOptions(promptId, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof analysisPromptsControllerGetPromptHistory>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);

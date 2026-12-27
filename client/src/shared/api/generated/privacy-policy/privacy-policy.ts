@@ -54,7 +54,12 @@ export const privacyPolicyControllerGetPrivacyPolicy = (
 };
 
 export const getPrivacyPolicyControllerGetPrivacyPolicyQueryKey = () => {
-  return [`/privacy-policy`] as const;
+  const queryKey = [`/privacy-policy`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getPrivacyPolicyControllerGetPrivacyPolicyQueryOptions = <
@@ -82,7 +87,13 @@ export const getPrivacyPolicyControllerGetPrivacyPolicyQueryOptions = <
     Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
+      TError
+    >;
+  };
 };
 
 export type PrivacyPolicyControllerGetPrivacyPolicyQueryResult = NonNullable<
@@ -114,7 +125,13 @@ export function usePrivacyPolicyControllerGetPrivacyPolicy<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
+    TError
+  >;
+};
 /** @summary Get public privacy policy */
 export function usePrivacyPolicyControllerGetPrivacyPolicy<
   TData = Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
@@ -139,7 +156,13 @@ export function usePrivacyPolicyControllerGetPrivacyPolicy<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
+    TError
+  >;
+};
 /** @summary Get public privacy policy */
 export function usePrivacyPolicyControllerGetPrivacyPolicy<
   TData = Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
@@ -156,7 +179,13 @@ export function usePrivacyPolicyControllerGetPrivacyPolicy<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
+    TError
+  >;
+};
 /** @summary Get public privacy policy */
 export function usePrivacyPolicyControllerGetPrivacyPolicy<
   TData = Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
@@ -173,11 +202,21 @@ export function usePrivacyPolicyControllerGetPrivacyPolicy<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
+    TError
+  >;
+} {
   const queryOptions = getPrivacyPolicyControllerGetPrivacyPolicyQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof privacyPolicyControllerGetPrivacyPolicy>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);

@@ -68,7 +68,12 @@ export const testsPublicControllerGetLinkAccess = (
 };
 
 export const getTestsPublicControllerGetLinkAccessQueryKey = (code: string) => {
-  return [`/tests/public/links/${code}`] as const;
+  const queryKey = [`/tests/public/links/${code}`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsPublicControllerGetLinkAccessQueryOptions = <
@@ -100,7 +105,13 @@ export const getTestsPublicControllerGetLinkAccessQueryOptions = <
     Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
+      TError
+    >;
+  };
 };
 
 export type TestsPublicControllerGetLinkAccessQueryResult = NonNullable<
@@ -129,7 +140,13 @@ export function useTestsPublicControllerGetLinkAccess<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
+    TError
+  >;
+};
 /** @summary Get public test link metadata */
 export function useTestsPublicControllerGetLinkAccess<
   TData = Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
@@ -151,7 +168,13 @@ export function useTestsPublicControllerGetLinkAccess<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
+    TError
+  >;
+};
 /** @summary Get public test link metadata */
 export function useTestsPublicControllerGetLinkAccess<
   TData = Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
@@ -165,7 +188,13 @@ export function useTestsPublicControllerGetLinkAccess<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
+    TError
+  >;
+};
 /** @summary Get public test link metadata */
 export function useTestsPublicControllerGetLinkAccess<
   TData = Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
@@ -179,11 +208,21 @@ export function useTestsPublicControllerGetLinkAccess<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
+    TError
+  >;
+} {
   const queryOptions = getTestsPublicControllerGetLinkAccessQueryOptions(code, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsPublicControllerGetLinkAccess>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -297,7 +336,12 @@ export const testsPublicControllerGetSession = (
 };
 
 export const getTestsPublicControllerGetSessionQueryKey = (sessionToken: string) => {
-  return [`/tests/public/sessions/${sessionToken}`] as const;
+  const queryKey = [`/tests/public/sessions/${sessionToken}`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetSession>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsPublicControllerGetSessionQueryOptions = <
@@ -330,7 +374,13 @@ export const getTestsPublicControllerGetSessionQueryOptions = <
     Awaited<ReturnType<typeof testsPublicControllerGetSession>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsPublicControllerGetSession>>,
+      TError
+    >;
+  };
 };
 
 export type TestsPublicControllerGetSessionQueryResult = NonNullable<
@@ -359,7 +409,9 @@ export function useTestsPublicControllerGetSession<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsPublicControllerGetSession>>, TError>;
+};
 /** @summary Get public test session state by token */
 export function useTestsPublicControllerGetSession<
   TData = Awaited<ReturnType<typeof testsPublicControllerGetSession>>,
@@ -381,7 +433,9 @@ export function useTestsPublicControllerGetSession<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsPublicControllerGetSession>>, TError>;
+};
 /** @summary Get public test session state by token */
 export function useTestsPublicControllerGetSession<
   TData = Awaited<ReturnType<typeof testsPublicControllerGetSession>>,
@@ -395,7 +449,9 @@ export function useTestsPublicControllerGetSession<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsPublicControllerGetSession>>, TError>;
+};
 /** @summary Get public test session state by token */
 export function useTestsPublicControllerGetSession<
   TData = Awaited<ReturnType<typeof testsPublicControllerGetSession>>,
@@ -409,11 +465,17 @@ export function useTestsPublicControllerGetSession<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsPublicControllerGetSession>>, TError>;
+} {
   const queryOptions = getTestsPublicControllerGetSessionQueryOptions(sessionToken, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsPublicControllerGetSession>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -610,7 +672,12 @@ export const testsPublicControllerGetSessionResult = (
 };
 
 export const getTestsPublicControllerGetSessionResultQueryKey = (sessionToken: string) => {
-  return [`/tests/public/sessions/${sessionToken}/result`] as const;
+  const queryKey = [`/tests/public/sessions/${sessionToken}/result`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsPublicControllerGetSessionResultQueryOptions = <
@@ -647,7 +714,13 @@ export const getTestsPublicControllerGetSessionResultQueryOptions = <
     Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
+      TError
+    >;
+  };
 };
 
 export type TestsPublicControllerGetSessionResultQueryResult = NonNullable<
@@ -680,7 +753,13 @@ export function useTestsPublicControllerGetSessionResult<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
+    TError
+  >;
+};
 /** @summary Get public test session analysis result */
 export function useTestsPublicControllerGetSessionResult<
   TData = Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
@@ -706,7 +785,13 @@ export function useTestsPublicControllerGetSessionResult<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
+    TError
+  >;
+};
 /** @summary Get public test session analysis result */
 export function useTestsPublicControllerGetSessionResult<
   TData = Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
@@ -724,7 +809,13 @@ export function useTestsPublicControllerGetSessionResult<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
+    TError
+  >;
+};
 /** @summary Get public test session analysis result */
 export function useTestsPublicControllerGetSessionResult<
   TData = Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
@@ -742,11 +833,21 @@ export function useTestsPublicControllerGetSessionResult<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
+    TError
+  >;
+} {
   const queryOptions = getTestsPublicControllerGetSessionResultQueryOptions(sessionToken, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsPublicControllerGetSessionResult>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);

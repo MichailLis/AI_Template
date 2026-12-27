@@ -696,7 +696,7 @@ const main = async () => {
       console.error(logs);
       console.error('--- End preview logs ---');
     }
-    process.exit(1);
+    process.exitCode = 1;
   } finally {
     if (previewProcess) {
       await stopProcessTree(previewProcess);
