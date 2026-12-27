@@ -170,6 +170,36 @@ describe('AnalyticsAttemptsTab', () => {
     expect(downloadMock).toHaveBeenCalledWith(blob, expect.stringMatching(/^attempts-ABC123-/));
   });
 
+  it('uses the same search, status and server sort for rows and unpaginated XLSX', async () => {
+    const user = userEvent.setup();
+    const setPage = vi.fn();
+    exportMock.mockResolvedValue(new Blob());
+    renderTab(setPage);
+
+    await user.type(screen.getByLabelText('Поиск по прохождениям'), '  лицей  ');
+    await user.selectOptions(screen.getByLabelText('Статус прохождения'), 'IN_PROGRESS');
+    const student = screen.getByRole('button', { name: 'Студент' });
+    await user.click(student);
+    const filters = {
+      search: 'лицей',
+      status: 'IN_PROGRESS',
+      sortBy: 'studentName',
+      sortOrder: 'asc',
+    };
+    await waitFor(() => expect(listHookMock).toHaveBeenLastCalledWith(13, 3, 10, filters));
+
+    setPage.mockClear();
+    await user.click(student);
+    expect(setPage.mock.calls[0][0](3)).toBe(1);
+    const reversed = { ...filters, sortOrder: 'desc' };
+    expect(listHookMock).toHaveBeenLastCalledWith(13, 3, 10, reversed);
+    await user.click(screen.getByRole('button', { name: 'Выгрузить XLSX' }));
+    expect(exportMock).toHaveBeenCalledWith(13, {
+      ...reversed,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
+  });
+
   describe('restart of the failed analyses', () => {
     const withFailed = (failedAnalysisCount: number, restartOverrides = {}) => {
       const restartFailedAnalyses = vi.fn();

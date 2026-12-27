@@ -6,7 +6,7 @@ export default defineConfig({
     output: {
       mode: 'tags-split',
       target: 'src/shared/api/generated',
-      schemas: 'src/shared/api/model',
+      schemas: { path: 'src/shared/api/model', splitByTags: true },
       client: 'react-query',
       httpClient: 'axios', // Явно указываем axios
       formatter: 'prettier',

@@ -93,7 +93,12 @@ export const testsControllerListTopics = (
 };
 
 export const getTestsControllerListTopicsQueryKey = (params?: TestsControllerListTopicsParams) => {
-  return [`/admin/tests`, ...(params ? [params] : [])] as const;
+  const queryKey = [`/admin/tests`, ...(params ? [params] : [])] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsControllerListTopics>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsControllerListTopicsQueryOptions = <
@@ -120,7 +125,9 @@ export const getTestsControllerListTopicsQueryOptions = <
     Awaited<ReturnType<typeof testsControllerListTopics>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerListTopics>>, TError>;
+  };
 };
 
 export type TestsControllerListTopicsQueryResult = NonNullable<
@@ -149,7 +156,9 @@ export function useTestsControllerListTopics<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerListTopics>>, TError>;
+};
 /** @summary List test topics with draft and published snapshots */
 export function useTestsControllerListTopics<
   TData = Awaited<ReturnType<typeof testsControllerListTopics>>,
@@ -171,7 +180,9 @@ export function useTestsControllerListTopics<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerListTopics>>, TError>;
+};
 /** @summary List test topics with draft and published snapshots */
 export function useTestsControllerListTopics<
   TData = Awaited<ReturnType<typeof testsControllerListTopics>>,
@@ -185,7 +196,9 @@ export function useTestsControllerListTopics<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerListTopics>>, TError>;
+};
 /** @summary List test topics with draft and published snapshots */
 export function useTestsControllerListTopics<
   TData = Awaited<ReturnType<typeof testsControllerListTopics>>,
@@ -199,11 +212,13 @@ export function useTestsControllerListTopics<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerListTopics>>, TError>;
+} {
   const queryOptions = getTestsControllerListTopicsQueryOptions(params, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerListTopics>>, TError>;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -479,7 +494,12 @@ export const testsControllerGetTopicHistory = (
 };
 
 export const getTestsControllerGetTopicHistoryQueryKey = (topicId: number) => {
-  return [`/admin/tests/${topicId}/history`] as const;
+  const queryKey = [`/admin/tests/${topicId}/history`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsControllerGetTopicHistory>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsControllerGetTopicHistoryQueryOptions = <
@@ -511,7 +531,9 @@ export const getTestsControllerGetTopicHistoryQueryOptions = <
     Awaited<ReturnType<typeof testsControllerGetTopicHistory>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicHistory>>, TError>;
+  };
 };
 
 export type TestsControllerGetTopicHistoryQueryResult = NonNullable<
@@ -540,7 +562,9 @@ export function useTestsControllerGetTopicHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicHistory>>, TError>;
+};
 /** @summary List recorded changes of a test topic */
 export function useTestsControllerGetTopicHistory<
   TData = Awaited<ReturnType<typeof testsControllerGetTopicHistory>>,
@@ -562,7 +586,9 @@ export function useTestsControllerGetTopicHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicHistory>>, TError>;
+};
 /** @summary List recorded changes of a test topic */
 export function useTestsControllerGetTopicHistory<
   TData = Awaited<ReturnType<typeof testsControllerGetTopicHistory>>,
@@ -576,7 +602,9 @@ export function useTestsControllerGetTopicHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicHistory>>, TError>;
+};
 /** @summary List recorded changes of a test topic */
 export function useTestsControllerGetTopicHistory<
   TData = Awaited<ReturnType<typeof testsControllerGetTopicHistory>>,
@@ -590,11 +618,13 @@ export function useTestsControllerGetTopicHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicHistory>>, TError>;
+} {
   const queryOptions = getTestsControllerGetTopicHistoryQueryOptions(topicId, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicHistory>>, TError>;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -869,7 +899,12 @@ export const testsControllerGetTopicDraft = (
 };
 
 export const getTestsControllerGetTopicDraftQueryKey = (topicId: number) => {
-  return [`/admin/tests/${topicId}/draft`] as const;
+  const queryKey = [`/admin/tests/${topicId}/draft`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsControllerGetTopicDraft>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsControllerGetTopicDraftQueryOptions = <
@@ -898,7 +933,7 @@ export const getTestsControllerGetTopicDraftQueryOptions = <
     enabled: topicId !== null && topicId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof testsControllerGetTopicDraft>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicDraft>>, TError>;
   };
 };
 
@@ -928,7 +963,9 @@ export function useTestsControllerGetTopicDraft<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicDraft>>, TError>;
+};
 /** @summary Get active draft topic detail */
 export function useTestsControllerGetTopicDraft<
   TData = Awaited<ReturnType<typeof testsControllerGetTopicDraft>>,
@@ -950,7 +987,9 @@ export function useTestsControllerGetTopicDraft<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicDraft>>, TError>;
+};
 /** @summary Get active draft topic detail */
 export function useTestsControllerGetTopicDraft<
   TData = Awaited<ReturnType<typeof testsControllerGetTopicDraft>>,
@@ -964,7 +1003,9 @@ export function useTestsControllerGetTopicDraft<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicDraft>>, TError>;
+};
 /** @summary Get active draft topic detail */
 export function useTestsControllerGetTopicDraft<
   TData = Awaited<ReturnType<typeof testsControllerGetTopicDraft>>,
@@ -978,11 +1019,13 @@ export function useTestsControllerGetTopicDraft<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicDraft>>, TError>;
+} {
   const queryOptions = getTestsControllerGetTopicDraftQueryOptions(topicId, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof testsControllerGetTopicDraft>>, TError>;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -1641,7 +1684,12 @@ export const testsAdminPublicLinksControllerListPublicLinks = (
 };
 
 export const getTestsAdminPublicLinksControllerListPublicLinksQueryKey = () => {
-  return [`/admin/tests/public-links`] as const;
+  const queryKey = [`/admin/tests/public-links`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsAdminPublicLinksControllerListPublicLinksQueryOptions = <
@@ -1670,7 +1718,13 @@ export const getTestsAdminPublicLinksControllerListPublicLinksQueryOptions = <
     Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
+      TError
+    >;
+  };
 };
 
 export type TestsAdminPublicLinksControllerListPublicLinksQueryResult = NonNullable<
@@ -1702,7 +1756,13 @@ export function useTestsAdminPublicLinksControllerListPublicLinks<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
+    TError
+  >;
+};
 /** @summary List short public links for tests */
 export function useTestsAdminPublicLinksControllerListPublicLinks<
   TData = Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
@@ -1727,7 +1787,13 @@ export function useTestsAdminPublicLinksControllerListPublicLinks<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
+    TError
+  >;
+};
 /** @summary List short public links for tests */
 export function useTestsAdminPublicLinksControllerListPublicLinks<
   TData = Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
@@ -1744,7 +1810,13 @@ export function useTestsAdminPublicLinksControllerListPublicLinks<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
+    TError
+  >;
+};
 /** @summary List short public links for tests */
 export function useTestsAdminPublicLinksControllerListPublicLinks<
   TData = Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
@@ -1761,11 +1833,21 @@ export function useTestsAdminPublicLinksControllerListPublicLinks<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
+    TError
+  >;
+} {
   const queryOptions = getTestsAdminPublicLinksControllerListPublicLinksQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminPublicLinksControllerListPublicLinks>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -1785,7 +1867,12 @@ export const testsAdminPublicLinksControllerListArchivedPublicLinks = (
 };
 
 export const getTestsAdminPublicLinksControllerListArchivedPublicLinksQueryKey = () => {
-  return [`/admin/tests/public-links/archived`] as const;
+  const queryKey = [`/admin/tests/public-links/archived`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsAdminPublicLinksControllerListArchivedPublicLinksQueryOptions = <
@@ -1815,7 +1902,13 @@ export const getTestsAdminPublicLinksControllerListArchivedPublicLinksQueryOptio
     Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
+      TError
+    >;
+  };
 };
 
 export type TestsAdminPublicLinksControllerListArchivedPublicLinksQueryResult = NonNullable<
@@ -1848,7 +1941,13 @@ export function useTestsAdminPublicLinksControllerListArchivedPublicLinks<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
+    TError
+  >;
+};
 /** @summary List archived public links for tests */
 export function useTestsAdminPublicLinksControllerListArchivedPublicLinks<
   TData = Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
@@ -1873,7 +1972,13 @@ export function useTestsAdminPublicLinksControllerListArchivedPublicLinks<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
+    TError
+  >;
+};
 /** @summary List archived public links for tests */
 export function useTestsAdminPublicLinksControllerListArchivedPublicLinks<
   TData = Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
@@ -1890,7 +1995,13 @@ export function useTestsAdminPublicLinksControllerListArchivedPublicLinks<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
+    TError
+  >;
+};
 /** @summary List archived public links for tests */
 export function useTestsAdminPublicLinksControllerListArchivedPublicLinks<
   TData = Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
@@ -1907,12 +2018,22 @@ export function useTestsAdminPublicLinksControllerListArchivedPublicLinks<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
+    TError
+  >;
+} {
   const queryOptions =
     getTestsAdminPublicLinksControllerListArchivedPublicLinksQueryOptions(options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminPublicLinksControllerListArchivedPublicLinks>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -2383,7 +2504,12 @@ export const testsAdminPublicLinksControllerGetPublicLinkHistory = (
 };
 
 export const getTestsAdminPublicLinksControllerGetPublicLinkHistoryQueryKey = (linkId: number) => {
-  return [`/admin/tests/public-links/${linkId}/history`] as const;
+  const queryKey = [`/admin/tests/public-links/${linkId}/history`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsAdminPublicLinksControllerGetPublicLinkHistoryQueryOptions = <
@@ -2422,7 +2548,13 @@ export const getTestsAdminPublicLinksControllerGetPublicLinkHistoryQueryOptions 
     Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
+      TError
+    >;
+  };
 };
 
 export type TestsAdminPublicLinksControllerGetPublicLinkHistoryQueryResult = NonNullable<
@@ -2456,7 +2588,13 @@ export function useTestsAdminPublicLinksControllerGetPublicLinkHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
+    TError
+  >;
+};
 /** @summary List recorded changes of a public link */
 export function useTestsAdminPublicLinksControllerGetPublicLinkHistory<
   TData = Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
@@ -2482,7 +2620,13 @@ export function useTestsAdminPublicLinksControllerGetPublicLinkHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
+    TError
+  >;
+};
 /** @summary List recorded changes of a public link */
 export function useTestsAdminPublicLinksControllerGetPublicLinkHistory<
   TData = Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
@@ -2500,7 +2644,13 @@ export function useTestsAdminPublicLinksControllerGetPublicLinkHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
+    TError
+  >;
+};
 /** @summary List recorded changes of a public link */
 export function useTestsAdminPublicLinksControllerGetPublicLinkHistory<
   TData = Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
@@ -2518,14 +2668,24 @@ export function useTestsAdminPublicLinksControllerGetPublicLinkHistory<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
+    TError
+  >;
+} {
   const queryOptions = getTestsAdminPublicLinksControllerGetPublicLinkHistoryQueryOptions(
     linkId,
     options,
   );
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminPublicLinksControllerGetPublicLinkHistory>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -2548,7 +2708,14 @@ export const testsAdminEducationOrganizationsControllerListEducationOrganization
 export const getTestsAdminEducationOrganizationsControllerListEducationOrganizationsQueryKey = (
   params?: TestsAdminEducationOrganizationsControllerListEducationOrganizationsParams,
 ) => {
-  return [`/admin/tests/education-organizations`, ...(params ? [params] : [])] as const;
+  const queryKey = [`/admin/tests/education-organizations`, ...(params ? [params] : [])] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<
+      ReturnType<typeof testsAdminEducationOrganizationsControllerListEducationOrganizations>
+    >,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsAdminEducationOrganizationsControllerListEducationOrganizationsQueryOptions = <
@@ -2592,7 +2759,15 @@ export const getTestsAdminEducationOrganizationsControllerListEducationOrganizat
     >,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<
+        ReturnType<typeof testsAdminEducationOrganizationsControllerListEducationOrganizations>
+      >,
+      TError
+    >;
+  };
 };
 
 export type TestsAdminEducationOrganizationsControllerListEducationOrganizationsQueryResult =
@@ -2635,7 +2810,15 @@ export function useTestsAdminEducationOrganizationsControllerListEducationOrgani
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<
+      ReturnType<typeof testsAdminEducationOrganizationsControllerListEducationOrganizations>
+    >,
+    TError
+  >;
+};
 /** @summary List educational organizations for link binding */
 export function useTestsAdminEducationOrganizationsControllerListEducationOrganizations<
   TData = Awaited<
@@ -2669,7 +2852,15 @@ export function useTestsAdminEducationOrganizationsControllerListEducationOrgani
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<
+      ReturnType<typeof testsAdminEducationOrganizationsControllerListEducationOrganizations>
+    >,
+    TError
+  >;
+};
 /** @summary List educational organizations for link binding */
 export function useTestsAdminEducationOrganizationsControllerListEducationOrganizations<
   TData = Awaited<
@@ -2691,7 +2882,15 @@ export function useTestsAdminEducationOrganizationsControllerListEducationOrgani
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<
+      ReturnType<typeof testsAdminEducationOrganizationsControllerListEducationOrganizations>
+    >,
+    TError
+  >;
+};
 /** @summary List educational organizations for link binding */
 export function useTestsAdminEducationOrganizationsControllerListEducationOrganizations<
   TData = Awaited<
@@ -2713,7 +2912,15 @@ export function useTestsAdminEducationOrganizationsControllerListEducationOrgani
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<
+      ReturnType<typeof testsAdminEducationOrganizationsControllerListEducationOrganizations>
+    >,
+    TError
+  >;
+} {
   const queryOptions =
     getTestsAdminEducationOrganizationsControllerListEducationOrganizationsQueryOptions(
       params,
@@ -2721,7 +2928,13 @@ export function useTestsAdminEducationOrganizationsControllerListEducationOrgani
     );
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<
+        ReturnType<typeof testsAdminEducationOrganizationsControllerListEducationOrganizations>
+      >,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -2969,7 +3182,14 @@ export const testsAdminEducationOrganizationsControllerGetEducationOrganizationH
 
 export const getTestsAdminEducationOrganizationsControllerGetEducationOrganizationHistoryQueryKey =
   (organizationId: number) => {
-    return [`/admin/tests/education-organizations/${organizationId}/history`] as const;
+    const queryKey = [`/admin/tests/education-organizations/${organizationId}/history`] as const;
+    return queryKey as DataTag<
+      typeof queryKey,
+      Awaited<
+        ReturnType<typeof testsAdminEducationOrganizationsControllerGetEducationOrganizationHistory>
+      >,
+      ErrorType<ErrorResponseDto>
+    >;
   };
 
 export const getTestsAdminEducationOrganizationsControllerGetEducationOrganizationHistoryQueryOptions =
@@ -3025,7 +3245,17 @@ export const getTestsAdminEducationOrganizationsControllerGetEducationOrganizati
       >,
       TError,
       TData
-    > & { queryKey: DataTag<QueryKey, TData, TError> };
+    > & {
+      queryKey: DataTag<
+        QueryKey,
+        Awaited<
+          ReturnType<
+            typeof testsAdminEducationOrganizationsControllerGetEducationOrganizationHistory
+          >
+        >,
+        TError
+      >;
+    };
   };
 
 export type TestsAdminEducationOrganizationsControllerGetEducationOrganizationHistoryQueryResult =
@@ -3076,7 +3306,15 @@ export function useTestsAdminEducationOrganizationsControllerGetEducationOrganiz
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<
+      ReturnType<typeof testsAdminEducationOrganizationsControllerGetEducationOrganizationHistory>
+    >,
+    TError
+  >;
+};
 /** @summary List recorded changes of an educational organization */
 export function useTestsAdminEducationOrganizationsControllerGetEducationOrganizationHistory<
   TData = Awaited<
@@ -3116,7 +3354,15 @@ export function useTestsAdminEducationOrganizationsControllerGetEducationOrganiz
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<
+      ReturnType<typeof testsAdminEducationOrganizationsControllerGetEducationOrganizationHistory>
+    >,
+    TError
+  >;
+};
 /** @summary List recorded changes of an educational organization */
 export function useTestsAdminEducationOrganizationsControllerGetEducationOrganizationHistory<
   TData = Awaited<
@@ -3140,7 +3386,15 @@ export function useTestsAdminEducationOrganizationsControllerGetEducationOrganiz
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<
+      ReturnType<typeof testsAdminEducationOrganizationsControllerGetEducationOrganizationHistory>
+    >,
+    TError
+  >;
+};
 /** @summary List recorded changes of an educational organization */
 export function useTestsAdminEducationOrganizationsControllerGetEducationOrganizationHistory<
   TData = Awaited<
@@ -3164,7 +3418,15 @@ export function useTestsAdminEducationOrganizationsControllerGetEducationOrganiz
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<
+      ReturnType<typeof testsAdminEducationOrganizationsControllerGetEducationOrganizationHistory>
+    >,
+    TError
+  >;
+} {
   const queryOptions =
     getTestsAdminEducationOrganizationsControllerGetEducationOrganizationHistoryQueryOptions(
       organizationId,
@@ -3172,7 +3434,13 @@ export function useTestsAdminEducationOrganizationsControllerGetEducationOrganiz
     );
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<
+        ReturnType<typeof testsAdminEducationOrganizationsControllerGetEducationOrganizationHistory>
+      >,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -3197,7 +3465,15 @@ export const getTestsAdminAttemptsControllerListPublicLinkAttemptsQueryKey = (
   linkId: number,
   params?: TestsAdminAttemptsControllerListPublicLinkAttemptsParams,
 ) => {
-  return [`/admin/tests/public-links/${linkId}/attempts`, ...(params ? [params] : [])] as const;
+  const queryKey = [
+    `/admin/tests/public-links/${linkId}/attempts`,
+    ...(params ? [params] : []),
+  ] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsAdminAttemptsControllerListPublicLinkAttemptsQueryOptions = <
@@ -3237,7 +3513,13 @@ export const getTestsAdminAttemptsControllerListPublicLinkAttemptsQueryOptions =
     Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
+      TError
+    >;
+  };
 };
 
 export type TestsAdminAttemptsControllerListPublicLinkAttemptsQueryResult = NonNullable<
@@ -3272,7 +3554,13 @@ export function useTestsAdminAttemptsControllerListPublicLinkAttempts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
+    TError
+  >;
+};
 /** @summary List student attempts by public link */
 export function useTestsAdminAttemptsControllerListPublicLinkAttempts<
   TData = Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
@@ -3299,7 +3587,13 @@ export function useTestsAdminAttemptsControllerListPublicLinkAttempts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
+    TError
+  >;
+};
 /** @summary List student attempts by public link */
 export function useTestsAdminAttemptsControllerListPublicLinkAttempts<
   TData = Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
@@ -3318,7 +3612,13 @@ export function useTestsAdminAttemptsControllerListPublicLinkAttempts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
+    TError
+  >;
+};
 /** @summary List student attempts by public link */
 export function useTestsAdminAttemptsControllerListPublicLinkAttempts<
   TData = Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
@@ -3337,7 +3637,13 @@ export function useTestsAdminAttemptsControllerListPublicLinkAttempts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
+    TError
+  >;
+} {
   const queryOptions = getTestsAdminAttemptsControllerListPublicLinkAttemptsQueryOptions(
     linkId,
     params,
@@ -3345,7 +3651,11 @@ export function useTestsAdminAttemptsControllerListPublicLinkAttempts<
   );
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAttemptsControllerListPublicLinkAttempts>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -3376,10 +3686,15 @@ export const getTestsAdminAttemptsControllerExportPublicLinkAttemptsQueryKey = (
   linkId: number,
   params?: TestsAdminAttemptsControllerExportPublicLinkAttemptsParams,
 ) => {
-  return [
+  const queryKey = [
     `/admin/tests/public-links/${linkId}/attempts/export.xlsx`,
     ...(params ? [params] : []),
   ] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsAdminAttemptsControllerExportPublicLinkAttemptsQueryOptions = <
@@ -3419,7 +3734,13 @@ export const getTestsAdminAttemptsControllerExportPublicLinkAttemptsQueryOptions
     Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
+      TError
+    >;
+  };
 };
 
 export type TestsAdminAttemptsControllerExportPublicLinkAttemptsQueryResult = NonNullable<
@@ -3454,7 +3775,13 @@ export function useTestsAdminAttemptsControllerExportPublicLinkAttempts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
+    TError
+  >;
+};
 /** @summary Export student attempts of a public link in XLSX */
 export function useTestsAdminAttemptsControllerExportPublicLinkAttempts<
   TData = Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
@@ -3481,7 +3808,13 @@ export function useTestsAdminAttemptsControllerExportPublicLinkAttempts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
+    TError
+  >;
+};
 /** @summary Export student attempts of a public link in XLSX */
 export function useTestsAdminAttemptsControllerExportPublicLinkAttempts<
   TData = Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
@@ -3500,7 +3833,13 @@ export function useTestsAdminAttemptsControllerExportPublicLinkAttempts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
+    TError
+  >;
+};
 /** @summary Export student attempts of a public link in XLSX */
 export function useTestsAdminAttemptsControllerExportPublicLinkAttempts<
   TData = Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
@@ -3519,7 +3858,13 @@ export function useTestsAdminAttemptsControllerExportPublicLinkAttempts<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
+    TError
+  >;
+} {
   const queryOptions = getTestsAdminAttemptsControllerExportPublicLinkAttemptsQueryOptions(
     linkId,
     params,
@@ -3527,7 +3872,11 @@ export function useTestsAdminAttemptsControllerExportPublicLinkAttempts<
   );
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAttemptsControllerExportPublicLinkAttempts>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -3548,7 +3897,12 @@ export const testsAdminAttemptsControllerGetAttemptDetail = (
 };
 
 export const getTestsAdminAttemptsControllerGetAttemptDetailQueryKey = (attemptId: number) => {
-  return [`/admin/tests/attempts/${attemptId}`] as const;
+  const queryKey = [`/admin/tests/attempts/${attemptId}`] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsAdminAttemptsControllerGetAttemptDetailQueryOptions = <
@@ -3586,7 +3940,13 @@ export const getTestsAdminAttemptsControllerGetAttemptDetailQueryOptions = <
     Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
+      TError
+    >;
+  };
 };
 
 export type TestsAdminAttemptsControllerGetAttemptDetailQueryResult = NonNullable<
@@ -3619,7 +3979,13 @@ export function useTestsAdminAttemptsControllerGetAttemptDetail<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
+    TError
+  >;
+};
 /** @summary Get student attempt details with answers and analysis */
 export function useTestsAdminAttemptsControllerGetAttemptDetail<
   TData = Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
@@ -3645,7 +4011,13 @@ export function useTestsAdminAttemptsControllerGetAttemptDetail<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
+    TError
+  >;
+};
 /** @summary Get student attempt details with answers and analysis */
 export function useTestsAdminAttemptsControllerGetAttemptDetail<
   TData = Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
@@ -3663,7 +4035,13 @@ export function useTestsAdminAttemptsControllerGetAttemptDetail<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
+    TError
+  >;
+};
 /** @summary Get student attempt details with answers and analysis */
 export function useTestsAdminAttemptsControllerGetAttemptDetail<
   TData = Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
@@ -3681,14 +4059,24 @@ export function useTestsAdminAttemptsControllerGetAttemptDetail<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
+    TError
+  >;
+} {
   const queryOptions = getTestsAdminAttemptsControllerGetAttemptDetailQueryOptions(
     attemptId,
     options,
   );
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAttemptsControllerGetAttemptDetail>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -3984,7 +4372,15 @@ export const getTestsAdminAnalyticsControllerGetSummaryQueryKey = (
   topicId: number,
   params?: TestsAdminAnalyticsControllerGetSummaryParams,
 ) => {
-  return [`/admin/tests/topics/${topicId}/analytics/summary`, ...(params ? [params] : [])] as const;
+  const queryKey = [
+    `/admin/tests/topics/${topicId}/analytics/summary`,
+    ...(params ? [params] : []),
+  ] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsAdminAnalyticsControllerGetSummaryQueryOptions = <
@@ -4023,7 +4419,13 @@ export const getTestsAdminAnalyticsControllerGetSummaryQueryOptions = <
     Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
+      TError
+    >;
+  };
 };
 
 export type TestsAdminAnalyticsControllerGetSummaryQueryResult = NonNullable<
@@ -4057,7 +4459,13 @@ export function useTestsAdminAnalyticsControllerGetSummary<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
+    TError
+  >;
+};
 /** @summary Get analytics summary for topic */
 export function useTestsAdminAnalyticsControllerGetSummary<
   TData = Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
@@ -4084,7 +4492,13 @@ export function useTestsAdminAnalyticsControllerGetSummary<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
+    TError
+  >;
+};
 /** @summary Get analytics summary for topic */
 export function useTestsAdminAnalyticsControllerGetSummary<
   TData = Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
@@ -4103,7 +4517,13 @@ export function useTestsAdminAnalyticsControllerGetSummary<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
+    TError
+  >;
+};
 /** @summary Get analytics summary for topic */
 export function useTestsAdminAnalyticsControllerGetSummary<
   TData = Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
@@ -4122,7 +4542,13 @@ export function useTestsAdminAnalyticsControllerGetSummary<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
+    TError
+  >;
+} {
   const queryOptions = getTestsAdminAnalyticsControllerGetSummaryQueryOptions(
     topicId,
     params,
@@ -4130,7 +4556,11 @@ export function useTestsAdminAnalyticsControllerGetSummary<
   );
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAnalyticsControllerGetSummary>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -4161,10 +4591,15 @@ export const getTestsAdminAnalyticsControllerExportXlsxQueryKey = (
   topicId: number,
   params?: TestsAdminAnalyticsControllerExportXlsxParams,
 ) => {
-  return [
+  const queryKey = [
     `/admin/tests/topics/${topicId}/analytics/export.xlsx`,
     ...(params ? [params] : []),
   ] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsAdminAnalyticsControllerExportXlsxQueryOptions = <
@@ -4203,7 +4638,13 @@ export const getTestsAdminAnalyticsControllerExportXlsxQueryOptions = <
     Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
+      TError
+    >;
+  };
 };
 
 export type TestsAdminAnalyticsControllerExportXlsxQueryResult = NonNullable<
@@ -4237,7 +4678,13 @@ export function useTestsAdminAnalyticsControllerExportXlsx<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
+    TError
+  >;
+};
 /** @summary Export analytics summary in XLSX */
 export function useTestsAdminAnalyticsControllerExportXlsx<
   TData = Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
@@ -4264,7 +4711,13 @@ export function useTestsAdminAnalyticsControllerExportXlsx<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
+    TError
+  >;
+};
 /** @summary Export analytics summary in XLSX */
 export function useTestsAdminAnalyticsControllerExportXlsx<
   TData = Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
@@ -4283,7 +4736,13 @@ export function useTestsAdminAnalyticsControllerExportXlsx<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
+    TError
+  >;
+};
 /** @summary Export analytics summary in XLSX */
 export function useTestsAdminAnalyticsControllerExportXlsx<
   TData = Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
@@ -4302,7 +4761,13 @@ export function useTestsAdminAnalyticsControllerExportXlsx<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
+    TError
+  >;
+} {
   const queryOptions = getTestsAdminAnalyticsControllerExportXlsxQueryOptions(
     topicId,
     params,
@@ -4310,7 +4775,11 @@ export function useTestsAdminAnalyticsControllerExportXlsx<
   );
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportXlsx>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);
@@ -4341,10 +4810,15 @@ export const getTestsAdminAnalyticsControllerExportPdfQueryKey = (
   topicId: number,
   params?: TestsAdminAnalyticsControllerExportPdfParams,
 ) => {
-  return [
+  const queryKey = [
     `/admin/tests/topics/${topicId}/analytics/export.pdf`,
     ...(params ? [params] : []),
   ] as const;
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
+    ErrorType<ErrorResponseDto>
+  >;
 };
 
 export const getTestsAdminAnalyticsControllerExportPdfQueryOptions = <
@@ -4383,7 +4857,13 @@ export const getTestsAdminAnalyticsControllerExportPdfQueryOptions = <
     Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
+      TError
+    >;
+  };
 };
 
 export type TestsAdminAnalyticsControllerExportPdfQueryResult = NonNullable<
@@ -4417,7 +4897,13 @@ export function useTestsAdminAnalyticsControllerExportPdf<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
+    TError
+  >;
+};
 /** @summary Export analytics summary in PDF */
 export function useTestsAdminAnalyticsControllerExportPdf<
   TData = Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
@@ -4444,7 +4930,13 @@ export function useTestsAdminAnalyticsControllerExportPdf<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
+    TError
+  >;
+};
 /** @summary Export analytics summary in PDF */
 export function useTestsAdminAnalyticsControllerExportPdf<
   TData = Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
@@ -4463,7 +4955,13 @@ export function useTestsAdminAnalyticsControllerExportPdf<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
+    TError
+  >;
+};
 /** @summary Export analytics summary in PDF */
 export function useTestsAdminAnalyticsControllerExportPdf<
   TData = Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
@@ -4482,7 +4980,13 @@ export function useTestsAdminAnalyticsControllerExportPdf<
     request?: SecondParameter<typeof customInstance>;
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
+    TError
+  >;
+} {
   const queryOptions = getTestsAdminAnalyticsControllerExportPdfQueryOptions(
     topicId,
     params,
@@ -4490,7 +4994,11 @@ export function useTestsAdminAnalyticsControllerExportPdf<
   );
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>;
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof testsAdminAnalyticsControllerExportPdf>>,
+      TError
+    >;
   };
 
   return withQueryKey(query, queryOptions.queryKey);

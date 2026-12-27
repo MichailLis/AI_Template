@@ -56,8 +56,10 @@ export const usePaginatedPublicAttempts = (
 };
 
 export const useAttemptDetail = () => {
-  const [detailAttemptId, setDetailAttemptId] = useState<number | null>(null);
-  const [detailView, setDetailView] = useState<AttemptDetailView | null>(null);
+  const [selection, setSelection] = useState<{ attemptId: number; view: AttemptDetailView } | null>(
+    null,
+  );
+  const detailAttemptId = selection?.attemptId;
   const attemptDetailQuery = useTestsAdminAttemptsControllerGetAttemptDetail(detailAttemptId ?? 0, {
     query: {
       enabled: Boolean(detailAttemptId),
@@ -68,21 +70,13 @@ export const useAttemptDetail = () => {
     },
   });
 
-  const handleOpenAttemptDetails = (attemptId: number, view: AttemptDetailView) => {
-    setDetailAttemptId(attemptId);
-    setDetailView(view);
-  };
-  const handleCloseAttemptDetails = () => {
-    setDetailView(null);
-    setDetailAttemptId(null);
-  };
-
   return {
-    detailView,
+    detailView: selection?.view ?? null,
     detailAttempt: attemptDetailQuery.data,
     attemptDetailQuery,
-    isDetailDialogOpen: detailView !== null,
-    handleOpenAttemptDetails,
-    handleCloseAttemptDetails,
+    isDetailDialogOpen: selection !== null,
+    handleOpenAttemptDetails: (attemptId: number, view: AttemptDetailView) =>
+      setSelection({ attemptId, view }),
+    handleCloseAttemptDetails: () => setSelection(null),
   };
 };
