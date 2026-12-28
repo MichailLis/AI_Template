@@ -8,7 +8,7 @@
 <path d="M390 67l8 7 -8 7" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="409" y="27" width="282" height="94" rx="12" fill="#E6EEFF" stroke="#E6EEFF" stroke-width="1.5"/>
 <text x="550" y="66" font-size="23" fill="#142E47" font-weight="700" text-anchor="middle">Членство</text>
-<text x="550" y="97" font-size="18" fill="#506780" font-weight="400" text-anchor="middle">Роль и назначения</text>
+<text x="550" y="97" font-size="18" fill="#506780" font-weight="400" text-anchor="middle">Права и назначения</text>
 <path d="M701 74H782" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <path d="M774 67l8 7 -8 7" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="793" y="27" width="278" height="94" rx="12" fill="#0F2841" stroke="#0F2841" stroke-width="1.5"/>

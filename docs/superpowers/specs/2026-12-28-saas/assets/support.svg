@@ -10,7 +10,7 @@
 <circle cx="393" cy="79" r="26" fill="#087666"/>
 <text x="393" y="87" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">2</text>
 <text x="393" y="141" font-size="22" fill="#142E47" font-weight="600" text-anchor="middle">Разрешение</text>
-<text x="393" y="173" font-size="19" fill="#506780" font-weight="400" text-anchor="middle">Владелец</text>
+<text x="393" y="173" font-size="19" fill="#506780" font-weight="400" text-anchor="middle">Администратор</text>
 <circle cx="692" cy="79" r="26" fill="#087666"/>
 <text x="692" y="87" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">3</text>
 <text x="692" y="141" font-size="22" fill="#142E47" font-weight="600" text-anchor="middle">Просмотр</text>
@@ -18,7 +18,7 @@
 <circle cx="981" cy="79" r="26" fill="#0F2841"/>
 <text x="981" y="87" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">4</text>
 <text x="981" y="141" font-size="22" fill="#142E47" font-weight="600" text-anchor="middle">Отзыв</text>
-<text x="981" y="173" font-size="19" fill="#506780" font-weight="400" text-anchor="middle">Владелец</text>
+<text x="981" y="173" font-size="19" fill="#506780" font-weight="400" text-anchor="middle">Администратор</text>
 <rect x="31" y="204" width="1038" height="219" rx="15" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
 <text x="60" y="251" font-size="26" fill="#142E47" font-weight="700" text-anchor="start">Разрешение на просмотр</text>
 <rect x="830" y="222" width="208" height="36" rx="18" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
@@ -32,5 +32,5 @@
 <text x="560" y="350" font-size="21" fill="#142E47" font-weight="650" text-anchor="start">Только результат</text>
 <text x="810" y="316" font-size="18" fill="#506780" font-weight="400" text-anchor="start">Срок</text>
 <text x="810" y="350" font-size="21" fill="#142E47" font-weight="650" text-anchor="start">До 16:00 сегодня</text>
-<text x="60" y="395" font-size="20" fill="#087666" font-weight="600" text-anchor="start">14:32   Владелец закрыл доступ досрочно. Событие записано в журнал.</text>
+<text x="60" y="395" font-size="20" fill="#087666" font-weight="600" text-anchor="start">14:32   Администратор закрыл доступ досрочно. Событие записано в журнал.</text>
 </svg>

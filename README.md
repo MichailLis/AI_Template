@@ -99,11 +99,11 @@ checks, the new-feature pipeline and the PR checklist: [`docs/development.md`](d
 | Document                                                                            | Contents                                                      |
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | [`docs/product-reference.md`](docs/product-reference.md)                            | Auth, Prompt Studio, tests, public links, backups             |
-| [SaaS product specification v1.1](docs/superpowers/specs/2026-12-28-saas/README.md) | Proposed school workspaces and visual scoring editor (RU)     |
+| [SaaS product specification v1.2](docs/superpowers/specs/2026-12-28-saas/README.md) | Proposed school workspaces and visual scoring editor (RU)     |
 | [`docs/development.md`](docs/development.md)                                        | Local setup, feature workflow, gates, architecture guardrails |
 | [`docs/deployment-dockerhub.md`](docs/deployment-dockerhub.md)                      | Deployment, update, rollback                                  |
 | [`docs/agent-tooling.md`](docs/agent-tooling.md)                                    | Agent tools used on this project                              |
 | [`docs/ux-glossary.md`](docs/ux-glossary.md)                                        | Canonical Russian UI terms                                    |
 | [`RESTORE.md`](RESTORE.md)                                                          | Setting up a development machine from scratch                 |
 
-Specification 1.1 targets a separate, empty database for the SaaS pilot. The current installation stays untouched. Existing records, links and legacy APIs are outside the pilot scope. Track the work in [GitHub issue #267](https://github.com/MichailLis/AI_Template/issues/267).
+Specification 1.2 targets a separate, empty database for the SaaS pilot. The current installation stays untouched. Existing records, links and legacy APIs are outside the pilot scope. The first user administers the school workspace and configures staff permissions. See the [ownership and API design](docs/superpowers/specs/2026-12-28-saas/A0.md) and follow [GitHub issue #267](https://github.com/MichailLis/AI_Template/issues/267).
