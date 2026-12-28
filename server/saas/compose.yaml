@@ -1,0 +1,19 @@
+name: ai_template_saas
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: saas_migrator
+      POSTGRES_DB: saas_pilot
+      POSTGRES_PASSWORD: ${SAAS_POSTGRES_PASSWORD:?SAAS_POSTGRES_PASSWORD is required}
+    ports:
+      - '127.0.0.1::5432'
+    volumes:
+      - saas_pilot_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U saas_migrator -d saas_pilot']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+volumes:
+  saas_pilot_data:
