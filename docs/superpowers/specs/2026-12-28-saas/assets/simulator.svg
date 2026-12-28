@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="597" viewBox="0 0 1100 597" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Проверка расчёта и карточка ученика</title>
+<rect x="0" y="0" width="1100" height="597" rx="20" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
+<rect x="18" y="18" width="1064" height="561" rx="16" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<rect x="44" y="40" width="36" height="36" rx="9" fill="#087666" stroke="none" stroke-width="1.5"/>
+<path d="M53 64v-7m9 7v-14m9 14v-10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="94" y="66" font-size="25" fill="#142E47" font-weight="700" text-anchor="start">Проектная работа</text>
+<rect x="355" y="40" width="130" height="36" rx="18" fill="#E6EEFF" stroke="none" stroke-width="1.5"/>
+<text x="420" y="64" font-size="18" fill="#244EC5" font-weight="650" text-anchor="middle">Черновик</text>
+<text x="45" y="120" font-size="21" fill="#506780" font-weight="500" text-anchor="start">01   Вопросы</text>
+<text x="224" y="120" font-size="21" fill="#506780" font-weight="500" text-anchor="start">02   Шкалы</text>
+<text x="398" y="120" font-size="21" fill="#506780" font-weight="500" text-anchor="start">03   Правила</text>
+<text x="576" y="120" font-size="21" fill="#506780" font-weight="500" text-anchor="start">04   Результат</text>
+<text x="780" y="120" font-size="21" fill="#244EC5" font-weight="700" text-anchor="start">05   Проверка</text>
+<path d="M44 138H1054" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M780 138h143" stroke="#244EC5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="46" y="194" font-size="26" fill="#142E47" font-weight="700" text-anchor="start">Контрольный пример R01</text>
+<rect x="856" y="164" width="188" height="36" rx="18" fill="#D6F4E9" stroke="none" stroke-width="1.5"/>
+<text x="950" y="188" font-size="18" fill="#087666" font-weight="650" text-anchor="middle">Итог совпадает</text>
+<rect x="44" y="222" width="482" height="345" rx="16" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
+<rect x="549" y="222" width="505" height="345" rx="16" fill="#0F2841" stroke="none" stroke-width="1.5"/>
+<text x="68" y="263" font-size="23" fill="#142E47" font-weight="700" text-anchor="start">Ход расчёта</text>
+<text x="390" y="263" font-size="21" fill="#506780" font-weight="600" text-anchor="middle">A</text>
+<text x="476" y="263" font-size="21" fill="#506780" font-weight="600" text-anchor="middle">B</text>
+<text x="68" y="321" font-size="21" fill="#142E47" font-weight="400" text-anchor="start">Нарисовать схему</text>
+<text x="390" y="321" font-size="22" fill="#142E47" font-weight="400" text-anchor="middle">3</text>
+<text x="476" y="321" font-size="22" fill="#142E47" font-weight="400" text-anchor="middle">0</text>
+<text x="68" y="373" font-size="21" fill="#142E47" font-weight="400" text-anchor="start">Собрать прототип</text>
+<text x="390" y="373" font-size="22" fill="#142E47" font-weight="400" text-anchor="middle">2</text>
+<text x="476" y="373" font-size="22" fill="#142E47" font-weight="400" text-anchor="middle">1</text>
+<path d="M67 391H500" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="425" font-size="21" fill="#142E47" font-weight="700" text-anchor="start">Сумма</text>
+<text x="390" y="425" font-size="22" fill="#142E47" font-weight="700" text-anchor="middle">5</text>
+<text x="476" y="425" font-size="22" fill="#142E47" font-weight="700" text-anchor="middle">1</text>
+<text x="68" y="477" font-size="21" fill="#087666" font-weight="400" text-anchor="start">R1   Интерес 7 из 10</text>
+<text x="390" y="477" font-size="22" fill="#087666" font-weight="400" text-anchor="middle">+2</text>
+<text x="476" y="477" font-size="22" fill="#087666" font-weight="400" text-anchor="middle">0</text>
+<path d="M67 495H500" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="529" font-size="21" fill="#142E47" font-weight="700" text-anchor="start">Итог</text>
+<text x="390" y="529" font-size="22" fill="#142E47" font-weight="700" text-anchor="middle">7</text>
+<text x="476" y="529" font-size="22" fill="#142E47" font-weight="700" text-anchor="middle">1</text>
+<text x="577" y="264" font-size="17" fill="#90C7DF" font-weight="700" text-anchor="start">ЭКРАН УЧЕНИКА</text>
+<text x="577" y="323" font-size="33" fill="#FFFFFF" font-weight="700" text-anchor="start">Проектирование</text>
+<text x="577" y="370" font-size="23" fill="#D6E4F2" font-weight="400" text-anchor="start">Попробуйте нарисовать схему</text>
+<text x="577" y="403" font-size="23" fill="#D6E4F2" font-weight="400" text-anchor="start">будущего устройства и собрать</text>
+<text x="577" y="436" font-size="23" fill="#D6E4F2" font-weight="400" text-anchor="start">его первую модель.</text>
+<rect x="577" y="484" width="227" height="50" rx="11" fill="#8EE2C7" stroke="none" stroke-width="1.5"/>
+<text x="690" y="516" font-size="20" fill="#0F2841" font-weight="700" text-anchor="middle">Открыть задание</text>
+</svg>

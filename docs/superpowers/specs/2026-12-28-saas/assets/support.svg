@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="453" viewBox="0 0 1100 453" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Временный доступ к одной попытке</title>
+<rect x="0" y="0" width="1100" height="453" rx="19" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
+<path d="M104 79H981" stroke="#B5C9E0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M393 79H692" stroke="#087666" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="104" cy="79" r="26" fill="#0F2841"/>
+<text x="104" y="87" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
+<text x="104" y="141" font-size="22" fill="#142E47" font-weight="600" text-anchor="middle">Запрос</text>
+<text x="104" y="173" font-size="19" fill="#506780" font-weight="400" text-anchor="middle">Поддержка</text>
+<circle cx="393" cy="79" r="26" fill="#087666"/>
+<text x="393" y="87" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">2</text>
+<text x="393" y="141" font-size="22" fill="#142E47" font-weight="600" text-anchor="middle">Разрешение</text>
+<text x="393" y="173" font-size="19" fill="#506780" font-weight="400" text-anchor="middle">Владелец</text>
+<circle cx="692" cy="79" r="26" fill="#087666"/>
+<text x="692" y="87" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">3</text>
+<text x="692" y="141" font-size="22" fill="#142E47" font-weight="600" text-anchor="middle">Просмотр</text>
+<text x="692" y="173" font-size="19" fill="#506780" font-weight="400" text-anchor="middle">Специалист</text>
+<circle cx="981" cy="79" r="26" fill="#0F2841"/>
+<text x="981" y="87" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">4</text>
+<text x="981" y="141" font-size="22" fill="#142E47" font-weight="600" text-anchor="middle">Отзыв</text>
+<text x="981" y="173" font-size="19" fill="#506780" font-weight="400" text-anchor="middle">Владелец</text>
+<rect x="31" y="204" width="1038" height="219" rx="15" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<text x="60" y="251" font-size="26" fill="#142E47" font-weight="700" text-anchor="start">Разрешение на просмотр</text>
+<rect x="830" y="222" width="208" height="36" rx="18" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
+<text x="934" y="246" font-size="18" fill="#506780" font-weight="650" text-anchor="middle">Доступ отозван</text>
+<path d="M60 275H1038" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="60" y="316" font-size="18" fill="#506780" font-weight="400" text-anchor="start">Объект</text>
+<text x="60" y="350" font-size="21" fill="#142E47" font-weight="650" text-anchor="start">Попытка № 128</text>
+<text x="310" y="316" font-size="18" fill="#506780" font-weight="400" text-anchor="start">Получатель</text>
+<text x="310" y="350" font-size="21" fill="#142E47" font-weight="650" text-anchor="start">Специалист 04</text>
+<text x="560" y="316" font-size="18" fill="#506780" font-weight="400" text-anchor="start">Разрешено</text>
+<text x="560" y="350" font-size="21" fill="#142E47" font-weight="650" text-anchor="start">Только результат</text>
+<text x="810" y="316" font-size="18" fill="#506780" font-weight="400" text-anchor="start">Срок</text>
+<text x="810" y="350" font-size="21" fill="#142E47" font-weight="650" text-anchor="start">До 16:00 сегодня</text>
+<text x="60" y="395" font-size="20" fill="#087666" font-weight="600" text-anchor="start">14:32   Владелец закрыл доступ досрочно. Событие записано в журнал.</text>
+</svg>

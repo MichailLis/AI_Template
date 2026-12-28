@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="494" viewBox="0 0 1100 494" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Членство, кабинет и владельцы данных</title>
+<rect x="0" y="0" width="1100" height="494" rx="20" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
+<rect x="28" y="27" width="280" height="94" rx="12" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<text x="168" y="66" font-size="23" fill="#142E47" font-weight="700" text-anchor="middle">Пользователь</text>
+<text x="168" y="97" font-size="18" fill="#506780" font-weight="400" text-anchor="middle">User</text>
+<path d="M317 74H398" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M390 67l8 7 -8 7" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="409" y="27" width="282" height="94" rx="12" fill="#E6EEFF" stroke="#E6EEFF" stroke-width="1.5"/>
+<text x="550" y="66" font-size="23" fill="#142E47" font-weight="700" text-anchor="middle">Членство</text>
+<text x="550" y="97" font-size="18" fill="#506780" font-weight="400" text-anchor="middle">Роль и назначения</text>
+<path d="M701 74H782" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M774 67l8 7 -8 7" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="793" y="27" width="278" height="94" rx="12" fill="#0F2841" stroke="#0F2841" stroke-width="1.5"/>
+<text x="932" y="66" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="middle">Кабинет</text>
+<text x="932" y="97" font-size="18" fill="#C8E6FA" font-weight="400" text-anchor="middle">Tenant</text>
+<path d="M932 122V155H168V192 M551 155V192 M932 155V192" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M160 183l8 9 8 -9" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M543 183l8 9 8 -9" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M924 183l8 9 8 -9" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="28" y="201" width="280" height="94" rx="12" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<text x="168" y="240" font-size="23" fill="#142E47" font-weight="700" text-anchor="middle">Профиль</text>
+<text x="168" y="271" font-size="18" fill="#506780" font-weight="400" text-anchor="middle">Реквизиты и согласия</text>
+<rect x="409" y="201" width="282" height="94" rx="12" fill="#D6F4E9" stroke="#D6F4E9" stroke-width="1.5"/>
+<text x="550" y="240" font-size="23" fill="#142E47" font-weight="700" text-anchor="middle">Тест и версии</text>
+<text x="550" y="271" font-size="18" fill="#506780" font-weight="400" text-anchor="middle">Вопросы и правила</text>
+<rect x="793" y="201" width="278" height="94" rx="12" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<text x="932" y="240" font-size="23" fill="#142E47" font-weight="700" text-anchor="middle">Управление</text>
+<text x="932" y="271" font-size="18" fill="#506780" font-weight="400" text-anchor="middle">Лимиты и аудит</text>
+<path d="M551 295V332H168V357" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M160 349l8 8 8 -8" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="28" y="367" width="280" height="94" rx="12" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<text x="168" y="406" font-size="23" fill="#142E47" font-weight="700" text-anchor="middle">Публичная ссылка</text>
+<text x="168" y="437" font-size="18" fill="#506780" font-weight="400" text-anchor="middle">Код и версия теста</text>
+<path d="M317 414H398" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M390 407l8 7 -8 7" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="409" y="367" width="282" height="94" rx="12" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<text x="550" y="406" font-size="23" fill="#142E47" font-weight="700" text-anchor="middle">Попытка</text>
+<text x="550" y="437" font-size="18" fill="#506780" font-weight="400" text-anchor="middle">Версия при старте</text>
+<path d="M701 414H782" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M774 407l8 7 -8 7" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="793" y="367" width="278" height="94" rx="12" fill="#D6F4E9" stroke="#D6F4E9" stroke-width="1.5"/>
+<text x="932" y="406" font-size="23" fill="#142E47" font-weight="700" text-anchor="middle">Ответы и анализ</text>
+<text x="932" y="437" font-size="18" fill="#506780" font-weight="400" text-anchor="middle">Владелец тот же</text>
+</svg>

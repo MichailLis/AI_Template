@@ -1,0 +1,200 @@
+{
+  "formatVersion": 1,
+  "engineVersion": "visual-v1",
+  "title": "Проектная работа",
+  "scales": {
+    "A": "Проектирование",
+    "B": "Проверка решений"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "SINGLE_CHOICE",
+      "required": true,
+      "title": "С чего начать?",
+      "options": [
+        {
+          "id": "plan",
+          "label": "Нарисовать схему",
+          "weights": {
+            "A": 3,
+            "B": 0
+          }
+        },
+        {
+          "id": "check",
+          "label": "Проверить пример",
+          "weights": {
+            "A": 0,
+            "B": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "type": "SINGLE_CHOICE",
+      "required": true,
+      "title": "Что сделать дальше?",
+      "options": [
+        {
+          "id": "build",
+          "label": "Собрать прототип",
+          "weights": {
+            "A": 2,
+            "B": 1
+          }
+        },
+        {
+          "id": "test",
+          "label": "Испытать модель",
+          "weights": {
+            "A": 0,
+            "B": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "type": "SLIDER",
+      "required": true,
+      "title": "Насколько интересно проектирование?",
+      "min": 0,
+      "max": 10,
+      "step": 1
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "R1",
+      "when": {
+        "all": [
+          {
+            "base": "A",
+            "op": "gte",
+            "value": 5
+          },
+          {
+            "answer": "Q3",
+            "op": "gte",
+            "value": 7
+          }
+        ]
+      },
+      "then": {
+        "add": 2,
+        "scale": "A"
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "design",
+      "when": {
+        "total": "A",
+        "op": "gt",
+        "otherTotal": "B"
+      },
+      "title": "Проектирование",
+      "recommendation": "Попробуйте нарисовать схему будущего устройства и собрать его первую модель."
+    },
+    {
+      "id": "review",
+      "when": {
+        "total": "B",
+        "op": "gt",
+        "otherTotal": "A"
+      },
+      "title": "Проверка решений",
+      "recommendation": "Испытайте модель и запишите, что вы изменили бы после проверки."
+    },
+    {
+      "id": "both",
+      "fallback": true,
+      "title": "Оба направления",
+      "recommendation": "Сравните два прототипа и предложите свою версию."
+    }
+  ],
+  "examples": [
+    {
+      "id": "R01",
+      "answers": {
+        "Q1": "plan",
+        "Q2": "build",
+        "Q3": 7
+      },
+      "expected": {
+        "base": {
+          "A": 5,
+          "B": 1
+        },
+        "applied": ["R1"],
+        "scores": {
+          "A": 7,
+          "B": 1
+        },
+        "profile": "design"
+      }
+    },
+    {
+      "id": "R02",
+      "answers": {
+        "Q1": "plan",
+        "Q2": "build",
+        "Q3": 6
+      },
+      "expected": {
+        "base": {
+          "A": 5,
+          "B": 1
+        },
+        "applied": [],
+        "scores": {
+          "A": 5,
+          "B": 1
+        },
+        "profile": "design"
+      }
+    },
+    {
+      "id": "R03",
+      "answers": {
+        "Q1": "check",
+        "Q2": "test",
+        "Q3": 9
+      },
+      "expected": {
+        "base": {
+          "A": 0,
+          "B": 5
+        },
+        "applied": [],
+        "scores": {
+          "A": 0,
+          "B": 5
+        },
+        "profile": "review"
+      }
+    },
+    {
+      "id": "R04",
+      "answers": {
+        "Q1": "plan",
+        "Q2": "test",
+        "Q3": 11
+      },
+      "expected": {
+        "error": "OUT_OF_RANGE",
+        "field": "Q3"
+      }
+    }
+  ],
+  "profileExample": {
+    "input": {
+      "A": 2,
+      "B": 2
+    },
+    "expected": "both"
+  }
+}

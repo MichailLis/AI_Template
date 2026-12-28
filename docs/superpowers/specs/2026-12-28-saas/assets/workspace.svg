@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="614" viewBox="0 0 1100 614" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Кабинет колледжа «Север»</title>
+<rect x="0" y="0" width="1100" height="614" rx="22" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
+<rect x="16" y="16" width="1068" height="582" rx="18" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<rect x="16" y="16" width="263" height="582" rx="18" fill="#0F2841" stroke="none" stroke-width="1.5"/>
+<rect x="257" y="16" width="22" height="582" rx="0" fill="#0F2841" stroke="none" stroke-width="1.5"/>
+<rect x="38" y="42" width="36" height="36" rx="9" fill="#087666" stroke="none" stroke-width="1.5"/>
+<path d="M47 66v-7m9 7v-14m9 14v-10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="86" y="68" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="start">Колледж «Север»</text>
+<path d="M39 103H255" stroke="#345570" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="52" cy="141" r="4" fill="#86A0B8"/>
+<text x="70" y="148" font-size="20" fill="#D5E4F6" font-weight="400" text-anchor="start">Обзор</text>
+<rect x="30" y="167" width="232" height="46" rx="10" fill="#254769" stroke="none" stroke-width="1.5"/>
+<circle cx="52" cy="192" r="4" fill="#5AE0BA"/>
+<text x="70" y="199" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="start">Мои тесты</text>
+<circle cx="52" cy="243" r="4" fill="#86A0B8"/>
+<text x="70" y="250" font-size="20" fill="#D5E4F6" font-weight="400" text-anchor="start">Библиотека</text>
+<circle cx="52" cy="294" r="4" fill="#86A0B8"/>
+<text x="70" y="301" font-size="20" fill="#D5E4F6" font-weight="400" text-anchor="start">Публичные ссылки</text>
+<circle cx="52" cy="345" r="4" fill="#86A0B8"/>
+<text x="70" y="352" font-size="20" fill="#D5E4F6" font-weight="400" text-anchor="start">Результаты</text>
+<circle cx="52" cy="396" r="4" fill="#86A0B8"/>
+<text x="70" y="403" font-size="20" fill="#D5E4F6" font-weight="400" text-anchor="start">Аналитика</text>
+<circle cx="52" cy="447" r="4" fill="#86A0B8"/>
+<text x="70" y="454" font-size="20" fill="#D5E4F6" font-weight="400" text-anchor="start">Сотрудники</text>
+<circle cx="52" cy="498" r="4" fill="#86A0B8"/>
+<text x="70" y="505" font-size="20" fill="#D5E4F6" font-weight="400" text-anchor="start">Настройки</text>
+<text x="42" y="560" font-size="18" fill="#A9C6DE" font-weight="400" text-anchor="start">Роль · Администратор</text>
+<text x="316" y="83" font-size="34" fill="#142E47" font-weight="700" text-anchor="start">Мои тесты</text>
+<rect x="857" y="42" width="191" height="52" rx="12" fill="#244EC5" stroke="none" stroke-width="1.5"/>
+<text x="952" y="76" font-size="21" fill="#FFFFFF" font-weight="600" text-anchor="middle">+ Создать тест</text>
+<rect x="314" y="125" width="236" height="117" rx="12" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
+<text x="330" y="161" font-size="19" fill="#506780" font-weight="500" text-anchor="start">Тестов</text>
+<text x="330" y="211" font-size="32" fill="#142E47" font-weight="700" text-anchor="start">8</text>
+<rect x="564" y="125" width="236" height="117" rx="12" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
+<text x="580" y="161" font-size="19" fill="#506780" font-weight="500" text-anchor="start">Завершено за месяц</text>
+<text x="580" y="211" font-size="32" fill="#142E47" font-weight="700" text-anchor="start">124</text>
+<rect x="814" y="125" width="236" height="117" rx="12" fill="#D6F4E9" stroke="none" stroke-width="1.5"/>
+<text x="830" y="161" font-size="19" fill="#506780" font-weight="500" text-anchor="start">ИИ-анализы</text>
+<text x="830" y="211" font-size="32" fill="#087666" font-weight="700" text-anchor="start">72 / 100</text>
+<text x="317" y="298" font-size="24" fill="#142E47" font-weight="700" text-anchor="start">Последние изменения</text>
+<text x="317" y="350" font-size="18" fill="#506780" font-weight="400" text-anchor="start">Название</text>
+<text x="695" y="350" font-size="18" fill="#506780" font-weight="400" text-anchor="start">Состояние</text>
+<text x="924" y="350" font-size="18" fill="#506780" font-weight="400" text-anchor="start">Версия</text>
+<path d="M315 367H1048" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="317" y="403" font-size="21" fill="#142E47" font-weight="600" text-anchor="start">Проектная работа</text>
+<rect x="690" y="378" width="172" height="36" rx="18" fill="#D6F4E9" stroke="none" stroke-width="1.5"/>
+<text x="776" y="402" font-size="18" fill="#087666" font-weight="650" text-anchor="middle">Опубликован</text>
+<text x="954" y="403" font-size="21" fill="#142E47" font-weight="600" text-anchor="middle">1</text>
+<text x="1020" y="403" font-size="22" fill="#506780" font-weight="700" text-anchor="start">···</text>
+<path d="M315 436H1048" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="317" y="472" font-size="21" fill="#142E47" font-weight="600" text-anchor="start">Адаптация первокурсников</text>
+<rect x="690" y="447" width="172" height="36" rx="18" fill="#E6EEFF" stroke="none" stroke-width="1.5"/>
+<text x="776" y="471" font-size="18" fill="#244EC5" font-weight="650" text-anchor="middle">Черновик</text>
+<text x="954" y="472" font-size="21" fill="#142E47" font-weight="600" text-anchor="middle">3</text>
+<text x="1020" y="472" font-size="22" fill="#506780" font-weight="700" text-anchor="start">···</text>
+<path d="M315 505H1048" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="317" y="541" font-size="21" fill="#142E47" font-weight="600" text-anchor="start">Профориентация v3+</text>
+<rect x="690" y="516" width="172" height="36" rx="18" fill="#D6F4E9" stroke="none" stroke-width="1.5"/>
+<text x="776" y="540" font-size="18" fill="#087666" font-weight="650" text-anchor="middle">Опубликован</text>
+<text x="954" y="541" font-size="21" fill="#142E47" font-weight="600" text-anchor="middle">2</text>
+<text x="1020" y="541" font-size="22" fill="#506780" font-weight="700" text-anchor="start">···</text>
+</svg>
