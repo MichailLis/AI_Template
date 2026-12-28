@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="657" viewBox="0 0 1100 657" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="title">
+<title id="title">Матрица баллов и правило R1</title>
+<rect x="0" y="0" width="1100" height="657" rx="20" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
+<rect x="18" y="18" width="1064" height="621" rx="16" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<rect x="44" y="40" width="36" height="36" rx="9" fill="#087666" stroke="none" stroke-width="1.5"/>
+<path d="M53 64v-7m9 7v-14m9 14v-10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="94" y="66" font-size="25" fill="#142E47" font-weight="700" text-anchor="start">Проектная работа</text>
+<rect x="355" y="40" width="130" height="36" rx="18" fill="#E6EEFF" stroke="none" stroke-width="1.5"/>
+<text x="420" y="64" font-size="18" fill="#244EC5" font-weight="650" text-anchor="middle">Черновик</text>
+<text x="45" y="120" font-size="21" fill="#506780" font-weight="500" text-anchor="start">01   Вопросы</text>
+<text x="224" y="120" font-size="21" fill="#244EC5" font-weight="700" text-anchor="start">02   Шкалы</text>
+<text x="398" y="120" font-size="21" fill="#506780" font-weight="500" text-anchor="start">03   Правила</text>
+<text x="576" y="120" font-size="21" fill="#506780" font-weight="500" text-anchor="start">04   Результат</text>
+<text x="780" y="120" font-size="21" fill="#506780" font-weight="500" text-anchor="start">05   Проверка</text>
+<path d="M44 138H1054" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M224 138h143" stroke="#244EC5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="46" y="189" font-size="27" fill="#142E47" font-weight="700" text-anchor="start">Матрица баллов</text>
+<text x="1051" y="187" font-size="20" fill="#244EC5" font-weight="600" text-anchor="end">+ Добавить шкалу</text>
+<rect x="44" y="212" width="1010" height="49" rx="8" fill="#EFF4FB" stroke="none" stroke-width="1.5"/>
+<text x="61" y="245" font-size="19" fill="#506780" font-weight="600" text-anchor="start">Вопрос и ответ</text>
+<text x="663" y="245" font-size="19" fill="#142E47" font-weight="600" text-anchor="middle">A  Проектирование</text>
+<text x="928" y="245" font-size="19" fill="#142E47" font-weight="600" text-anchor="middle">B  Проверка</text>
+<text x="62" y="300" font-size="22" fill="#142E47" font-weight="400" text-anchor="start">Q1   Нарисовать схему</text>
+<rect x="612" y="272" width="102" height="40" rx="8" fill="#D6F4E9" stroke="#A0DCC4" stroke-width="1.5"/>
+<text x="663" y="300" font-size="22" fill="#087666" font-weight="600" text-anchor="middle">+3</text>
+<rect x="877" y="272" width="102" height="40" rx="8" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<text x="928" y="300" font-size="22" fill="#506780" font-weight="600" text-anchor="middle">0</text>
+<path d="M45 321H1053" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="62" y="357" font-size="22" fill="#142E47" font-weight="400" text-anchor="start">Q1   Проверить пример</text>
+<rect x="612" y="329" width="102" height="40" rx="8" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<text x="663" y="357" font-size="22" fill="#506780" font-weight="600" text-anchor="middle">0</text>
+<rect x="877" y="329" width="102" height="40" rx="8" fill="#D6F4E9" stroke="#A0DCC4" stroke-width="1.5"/>
+<text x="928" y="357" font-size="22" fill="#087666" font-weight="600" text-anchor="middle">+3</text>
+<path d="M45 378H1053" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="62" y="414" font-size="22" fill="#142E47" font-weight="400" text-anchor="start">Q2   Собрать прототип</text>
+<rect x="612" y="386" width="102" height="40" rx="8" fill="#D6F4E9" stroke="#A0DCC4" stroke-width="1.5"/>
+<text x="663" y="414" font-size="22" fill="#087666" font-weight="600" text-anchor="middle">+2</text>
+<rect x="877" y="386" width="102" height="40" rx="8" fill="#D6F4E9" stroke="#A0DCC4" stroke-width="1.5"/>
+<text x="928" y="414" font-size="22" fill="#087666" font-weight="600" text-anchor="middle">+1</text>
+<path d="M45 435H1053" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="62" y="471" font-size="22" fill="#142E47" font-weight="400" text-anchor="start">Q2   Испытать модель</text>
+<rect x="612" y="443" width="102" height="40" rx="8" fill="#FFFFFF" stroke="#D3E0ED" stroke-width="1.5"/>
+<text x="663" y="471" font-size="22" fill="#506780" font-weight="600" text-anchor="middle">0</text>
+<rect x="877" y="443" width="102" height="40" rx="8" fill="#D6F4E9" stroke="#A0DCC4" stroke-width="1.5"/>
+<text x="928" y="471" font-size="22" fill="#087666" font-weight="600" text-anchor="middle">+2</text>
+<path d="M45 492H1053" stroke="#D3E0ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="44" y="527" width="1010" height="102" rx="12" fill="#E6EEFF" stroke="none" stroke-width="1.5"/>
+<text x="63" y="565" font-size="22" fill="#244EC5" font-weight="700" text-anchor="start">R1    Бонус за интерес</text>
+<text x="63" y="603" font-size="19" fill="#506780" font-weight="400" text-anchor="start">Все условия</text>
+<rect x="213" y="578" width="142" height="36" rx="18" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="284" y="602" font-size="18" fill="#142E47" font-weight="650" text-anchor="middle">База A ≥ 5</text>
+<text x="370" y="603" font-size="20" fill="#506780" font-weight="400" text-anchor="start">и</text>
+<rect x="398" y="578" width="154" height="36" rx="18" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="475" y="602" font-size="18" fill="#142E47" font-weight="650" text-anchor="middle">Слайдер Q3 ≥ 7</text>
+<path d="M580 598H641" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M633 591l8 7 -8 7" stroke="#244EC5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="666" y="578" width="232" height="36" rx="18" fill="#244EC5" stroke="none" stroke-width="1.5"/>
+<text x="782" y="602" font-size="18" fill="#FFFFFF" font-weight="650" text-anchor="middle">Добавить 2 балла к A</text>
+<text x="1033" y="564" font-size="19" fill="#244EC5" font-weight="600" text-anchor="end">Изменить</text>
+</svg>

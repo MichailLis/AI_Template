@@ -96,11 +96,12 @@ checks, the new-feature pipeline and the PR checklist: [`docs/development.md`](d
 
 ## Documentation
 
-| Document                                                       | Contents                                                      |
-| -------------------------------------------------------------- | ------------------------------------------------------------- |
-| [`docs/product-reference.md`](docs/product-reference.md)       | Auth, Prompt Studio, tests, public links, backups             |
-| [`docs/development.md`](docs/development.md)                   | Local setup, feature workflow, gates, architecture guardrails |
-| [`docs/deployment-dockerhub.md`](docs/deployment-dockerhub.md) | Deployment, update, rollback                                  |
-| [`docs/agent-tooling.md`](docs/agent-tooling.md)               | Agent tools used on this project                              |
-| [`docs/ux-glossary.md`](docs/ux-glossary.md)                   | Canonical Russian UI terms                                    |
-| [`RESTORE.md`](RESTORE.md)                                     | Setting up a development machine from scratch                 |
+| Document                                                                       | Contents                                                      |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| [`docs/product-reference.md`](docs/product-reference.md)                       | Auth, Prompt Studio, tests, public links, backups             |
+| [SaaS product specification](docs/superpowers/specs/2026-12-28-saas/README.md) | Proposed school workspaces and visual scoring editor (RU)     |
+| [`docs/development.md`](docs/development.md)                                   | Local setup, feature workflow, gates, architecture guardrails |
+| [`docs/deployment-dockerhub.md`](docs/deployment-dockerhub.md)                 | Deployment, update, rollback                                  |
+| [`docs/agent-tooling.md`](docs/agent-tooling.md)                               | Agent tools used on this project                              |
+| [`docs/ux-glossary.md`](docs/ux-glossary.md)                                   | Canonical Russian UI terms                                    |
+| [`RESTORE.md`](RESTORE.md)                                                     | Setting up a development machine from scratch                 |
