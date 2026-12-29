@@ -1,0 +1,39 @@
+name: SaaS schema
+
+on:
+  pull_request:
+    paths:
+      - 'server/saas/**'
+      - 'server/package*.json'
+      - '.github/workflows/saas-schema.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'server/saas/**'
+      - 'server/package*.json'
+      - '.github/workflows/saas-schema.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: SaaS clean install (T08)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v6.1.0
+        with:
+          node-version: 24.21.0
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm install --global npm@11.19.0
+      - run: npm ci --prefix server
+      - name: Validate schema and generate the isolated Prisma client
+        working-directory: server
+        run: |
+          npx prisma validate --config saas/prisma.config.ts
+          npx prisma generate --config saas/prisma.config.ts
+      - name: Compare two PostgreSQL installations and exercise constraints
+        run: node --test server/saas/install.test.mjs

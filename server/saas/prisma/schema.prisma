@@ -1,0 +1,871 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../.prisma/client"
+  moduleFormat    = "cjs"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [citext]
+}
+
+/// A1 migration writes the singleton. The installer checks it before any subsequent deployment.
+model SaasInstallation {
+  id String @id
+
+  @@map("saas_installation")
+}
+
+// Platform identity is independent of tenant membership.
+enum PlatformRole {
+  USER
+  ADMIN
+  SUPPORT
+}
+
+model User {
+  id                Int                    @id @default(autoincrement())
+  email             String                 @unique @db.Citext
+  name              String?
+  password          String
+  role              PlatformRole           @default(USER)
+  emailVerifiedAt   DateTime?
+  deactivatedAt     DateTime?
+  sessionsRevokedAt DateTime?
+  lastLoginAt       DateTime?
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @default(now()) @updatedAt
+  authSessions      AuthSession[]
+  memberships       TenantMembership[]
+  supportGrants     SupportGrant[]
+  platformEvents    PlatformAuditEvent[]
+  tenantEvents      TenantAuditEvent[]
+  usageEvents       PlatformAiUsageEvent[]
+
+  @@map("users")
+}
+
+model AuthSession {
+  id                 Int      @id @default(autoincrement())
+  userId             Int
+  hashedRefreshToken String
+  rememberDevice     Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  lastUsedAt         DateTime @default(now())
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("auth_sessions")
+}
+
+model PlatformSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@map("platform_settings")
+}
+
+enum TenantStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+model Tenant {
+  id           Int                    @id @default(autoincrement())
+  slug         String                 @unique
+  name         String
+  status       TenantStatus           @default(PENDING)
+  activatedAt  DateTime?
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @default(now()) @updatedAt
+  profile      EducationOrganization?
+  settings     TenantSetting[]
+  memberships  TenantMembership[]
+  invitations  TenantInvitation[]
+  topics       TestTopic[]
+  subscription TenantSubscription?
+  auditEvents  TenantAuditEvent[]
+
+  @@map("tenants")
+}
+
+model TenantSetting {
+  tenantId  Int
+  key       String
+  value     Json
+  updatedAt DateTime @default(now()) @updatedAt
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onUpdate: Restrict)
+
+  @@id([tenantId, key])
+  @@map("tenant_settings")
+}
+
+enum GroupOrClassValidationMode {
+  NONE
+  HINT
+  STRICT
+}
+
+model EducationOrganization {
+  tenantId               Int                        @id
+  name                   String
+  fullName               String?
+  shortName              String?
+  inn                    String?
+  ogrn                   String?
+  legalAddress           String?
+  email                  String?
+  phone                  String?
+  privacyPolicyUrl       String?
+  consentDocumentUrl     String?
+  logoUrl                String?
+  groupValidationMode    GroupOrClassValidationMode @default(NONE)
+  groupValidationPattern String?
+  groupValidationExample String?
+  groupValidationHint    String?
+  branding               Json?
+  createdAt              DateTime                   @default(now())
+  updatedAt              DateTime                   @default(now()) @updatedAt
+  tenant                 Tenant                     @relation(fields: [tenantId], references: [id], onUpdate: Restrict)
+
+  @@map("education_organizations")
+}
+
+enum MembershipRole {
+  ADMIN
+  STAFF
+}
+
+enum Permission {
+  CREATE_TESTS
+  EDIT_TESTS
+  PUBLISH_TESTS
+  MANAGE_LINKS
+  VIEW_SUMMARIES
+  VIEW_RESULTS
+  EXPORT_REPORTS
+  RETRY_ANALYSIS
+}
+
+/// One active INITIAL_ADMIN invitation per tenant (partial unique index in SQL).
+enum InvitationKind {
+  INITIAL_ADMIN
+  STAFF
+}
+
+model TenantInvitation {
+  tenantId               Int
+  id                     Int                    @default(autoincrement())
+  kind                   InvitationKind
+  email                  String                 @db.Citext
+  tokenHash              String                 @unique
+  invitedByMembershipId  Int?
+  acceptedByMembershipId Int?
+  createdAt              DateTime               @default(now())
+  expiresAt              DateTime
+  acceptedAt             DateTime?
+  revokedAt              DateTime?
+  tenant                 Tenant                 @relation(fields: [tenantId], references: [id], onUpdate: Restrict)
+  invitedBy              TenantMembership?      @relation("InvitationSender", fields: [tenantId, invitedByMembershipId], references: [tenantId, id], onDelete: Restrict, onUpdate: Restrict)
+  acceptedBy             TenantMembership?      @relation("InvitationRecipient", fields: [tenantId, acceptedByMembershipId], references: [tenantId, id], onDelete: Restrict, onUpdate: Restrict)
+  permissions            InvitationPermission[]
+  topics                 InvitationTopic[]
+  links                  InvitationLink[]
+
+  @@id([tenantId, id])
+  @@index([tenantId, email])
+  @@map("invitations")
+}
+
+/// Pending assignments never grant access until copied to a membership on acceptance.
+model InvitationPermission {
+  tenantId     Int
+  invitationId Int
+  permission   Permission
+  invitation   TenantInvitation @relation(fields: [tenantId, invitationId], references: [tenantId, id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([tenantId, invitationId, permission])
+  @@map("invitation_permissions")
+}
+
+model InvitationTopic {
+  tenantId     Int
+  invitationId Int
+  topicId      Int
+  invitation   TenantInvitation @relation(fields: [tenantId, invitationId], references: [tenantId, id], onDelete: Cascade, onUpdate: Restrict)
+  topic        TestTopic        @relation(fields: [tenantId, topicId], references: [tenantId, id], onUpdate: Restrict)
+
+  @@id([tenantId, invitationId, topicId])
+  @@map("invitation_topics")
+}
+
+model InvitationLink {
+  tenantId     Int
+  invitationId Int
+  linkId       Int
+  invitation   TenantInvitation @relation(fields: [tenantId, invitationId], references: [tenantId, id], onDelete: Cascade, onUpdate: Restrict)
+  link         TestPublicLink   @relation(fields: [tenantId, linkId], references: [tenantId, id], onUpdate: Restrict)
+
+  @@id([tenantId, invitationId, linkId])
+  @@map("invitation_links")
+}
+
+model TenantMembership {
+  tenantId            Int
+  id                  Int                    @default(autoincrement())
+  userId              Int
+  role                MembershipRole         @default(STAFF)
+  revision            Int                    @default(1)
+  revokedAt           DateTime?
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @default(now()) @updatedAt
+  tenant              Tenant                 @relation(fields: [tenantId], references: [id], onUpdate: Restrict)
+  user                User                   @relation(fields: [userId], references: [id])
+  sentInvitations     TenantInvitation[]     @relation("InvitationSender")
+  acceptedInvitations TenantInvitation[]     @relation("InvitationRecipient")
+  permissions         MembershipPermission[]
+  topics              TopicAssignment[]
+  links               LinkAssignment[]
+  authoredTopics      TestTopic[]
+  authoredLinks       TestPublicLink[]
+  grants              SupportGrant[]
+  jobs                Job[]
+  auditEvents         TenantAuditEvent[]
+
+  @@id([tenantId, id])
+  @@unique([tenantId, userId])
+  @@index([userId, revokedAt])
+  @@map("memberships")
+}
+
+model MembershipPermission {
+  tenantId     Int
+  membershipId Int
+  permission   Permission
+  membership   TenantMembership @relation(fields: [tenantId, membershipId], references: [tenantId, id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([tenantId, membershipId, permission])
+  @@map("membership_permissions")
+}
+
+model TopicAssignment {
+  tenantId     Int
+  membershipId Int
+  topicId      Int
+  membership   TenantMembership @relation(fields: [tenantId, membershipId], references: [tenantId, id], onDelete: Cascade, onUpdate: Restrict)
+  topic        TestTopic        @relation(fields: [tenantId, topicId], references: [tenantId, id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([tenantId, membershipId, topicId])
+  @@index([tenantId, topicId])
+  @@map("topic_assignments")
+}
+
+model LinkAssignment {
+  tenantId     Int
+  membershipId Int
+  linkId       Int
+  membership   TenantMembership @relation(fields: [tenantId, membershipId], references: [tenantId, id], onDelete: Cascade, onUpdate: Restrict)
+  link         TestPublicLink   @relation(fields: [tenantId, linkId], references: [tenantId, id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([tenantId, membershipId, linkId])
+  @@index([tenantId, linkId])
+  @@map("link_assignments")
+}
+
+// Global catalog. Only published snapshots have version IDs. Drafts remain on the parent.
+model CatalogTemplate {
+  id         Int                      @id @default(autoincrement())
+  slug       String                   @unique
+  title      String
+  draft      Json?
+  archivedAt DateTime?
+  versions   CatalogTemplateVersion[]
+
+  @@map("catalog_templates")
+}
+
+model CatalogTemplateVersion {
+  id            Int             @id @default(autoincrement())
+  templateId    Int
+  versionNumber Int
+  content       Json
+  publishedAt   DateTime        @default(now())
+  copyAllowed   Boolean         @default(false)
+  template      CatalogTemplate @relation(fields: [templateId], references: [id])
+  copies        TestTopic[]
+
+  @@unique([templateId, versionNumber])
+  @@map("catalog_template_versions")
+}
+
+model AnalysisPrompt {
+  id          Int                     @id @default(autoincrement())
+  title       String
+  description String?
+  draft       Json?
+  archivedAt  DateTime?
+  versions    AnalysisPromptVersion[]
+
+  @@map("analysis_prompts")
+}
+
+model AnalysisPromptVersion {
+  id               Int                   @id @default(autoincrement())
+  promptId         Int
+  versionNumber    Int
+  modelId          Int
+  temperature      Float                 @default(0.2)
+  prompt           String
+  publishedAt      DateTime              @default(now())
+  promptDefinition AnalysisPrompt        @relation(fields: [promptId], references: [id])
+  model            AiModel               @relation(fields: [modelId], references: [id])
+  versions         TestTopicVersion[]
+  analyses         TestStudentAnalysis[]
+
+  @@unique([promptId, versionNumber])
+  @@map("analysis_prompt_versions")
+}
+
+enum TestTopicVersionStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum TestQuestionType {
+  OPEN_TEXT
+  SINGLE_CHOICE
+  MULTI_CHOICE
+  SLIDER
+}
+
+enum TestScoringKind {
+  DEFAULT
+  PROF_ORIENTATION_V3_PLUS
+  VISUAL_V1
+}
+
+model TestTopic {
+  tenantId                Int
+  id                      Int                     @default(autoincrement())
+  slug                    String
+  title                   String
+  createdByMembershipId   Int?
+  sourceTemplateVersionId Int?
+  draftVersionId          Int?
+  publishedVersionId      Int?
+  createdAt               DateTime                @default(now())
+  updatedAt               DateTime                @default(now()) @updatedAt
+  archivedAt              DateTime?
+  tenant                  Tenant                  @relation(fields: [tenantId], references: [id], onUpdate: Restrict)
+  createdBy               TenantMembership?       @relation(fields: [tenantId, createdByMembershipId], references: [tenantId, id], onDelete: Restrict, onUpdate: Restrict)
+  sourceTemplateVersion   CatalogTemplateVersion? @relation(fields: [sourceTemplateVersionId], references: [id], onDelete: Restrict)
+  draftVersion            TestTopicVersion?       @relation("Draft", fields: [tenantId, id, draftVersionId], references: [tenantId, topicId, id], onDelete: Restrict, onUpdate: Restrict)
+  publishedVersion        TestTopicVersion?       @relation("Publication", fields: [tenantId, id, publishedVersionId], references: [tenantId, topicId, id], onDelete: Restrict, onUpdate: Restrict)
+  versions                TestTopicVersion[]      @relation("Versions")
+  assignments             TopicAssignment[]
+  invitations             InvitationTopic[]
+  jobs                    Job[]
+
+  @@id([tenantId, id])
+  @@unique([tenantId, slug])
+  @@index([tenantId, archivedAt, createdAt])
+  @@map("test_topics")
+}
+
+model TestTopicVersion {
+  tenantId                Int
+  id                      Int                    @default(autoincrement())
+  topicId                 Int
+  versionNumber           Int
+  status                  TestTopicVersionStatus @default(DRAFT)
+  revision                Int                    @default(1)
+  title                   String
+  description             String?
+  analysisPromptVersionId Int?
+  scoringKind             TestScoringKind        @default(DEFAULT)
+  scoringConfig           Json?
+  createdAt               DateTime               @default(now())
+  updatedAt               DateTime               @default(now()) @updatedAt
+  publishedAt             DateTime?
+  topic                   TestTopic              @relation("Versions", fields: [tenantId, topicId], references: [tenantId, id], onUpdate: Restrict)
+  draftFor                TestTopic[]            @relation("Draft")
+  publishedFor            TestTopic[]            @relation("Publication")
+  analysisPromptVersion   AnalysisPromptVersion? @relation(fields: [analysisPromptVersionId], references: [id], onDelete: Restrict)
+  questions               TestQuestion[]
+  publicLinks             TestPublicLink[]
+  attempts                TestStudentAttempt[]
+
+  @@id([tenantId, id])
+  @@unique([tenantId, topicId, id])
+  @@unique([tenantId, topicId, versionNumber])
+  @@map("test_topic_versions")
+}
+
+model TestQuestion {
+  tenantId    Int
+  id          Int                      @default(autoincrement())
+  versionId   Int
+  key         String
+  type        TestQuestionType
+  title       String
+  description String?
+  required    Boolean                  @default(true)
+  order       Int
+  settings    Json?
+  version     TestTopicVersion         @relation(fields: [tenantId, versionId], references: [tenantId, id], onDelete: Cascade, onUpdate: Restrict)
+  options     TestQuestionOption[]
+  sliderBands TestQuestionSliderBand[]
+  answers     TestStudentAnswer[]
+
+  @@id([tenantId, id])
+  @@unique([tenantId, versionId, id])
+  @@unique([tenantId, versionId, key])
+  @@unique([tenantId, versionId, order])
+  @@map("test_questions")
+}
+
+model TestQuestionOption {
+  tenantId   Int
+  id         Int          @default(autoincrement())
+  versionId  Int
+  questionId Int
+  key        String
+  label      String
+  value      String
+  weight     Int          @default(0)
+  order      Int
+  question   TestQuestion @relation(fields: [tenantId, versionId, questionId], references: [tenantId, versionId, id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([tenantId, id])
+  @@unique([tenantId, versionId, questionId, key])
+  @@unique([tenantId, versionId, questionId, order])
+  @@map("test_question_options")
+}
+
+model TestQuestionSliderBand {
+  tenantId   Int
+  id         Int          @default(autoincrement())
+  versionId  Int
+  questionId Int
+  minValue   Int
+  maxValue   Int
+  label      String
+  weight     Int          @default(0)
+  order      Int
+  question   TestQuestion @relation(fields: [tenantId, versionId, questionId], references: [tenantId, versionId, id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([tenantId, id])
+  @@unique([tenantId, versionId, questionId, order])
+  @@map("test_question_slider_bands")
+}
+
+enum TestEntryProfileMode {
+  DEMOGRAPHIC
+  ANONYMOUS
+  EDUCATION
+  EDUCATION_DEMOGRAPHIC
+}
+
+enum TestPublicTemplate {
+  STANDARD
+  POLUS
+}
+
+model TestPublicLink {
+  tenantId              Int
+  id                    Int                  @default(autoincrement())
+  topicId               Int
+  currentVersionId      Int
+  shortCode             String               @unique
+  createdByMembershipId Int?
+  isActive              Boolean              @default(true)
+  startsAt              DateTime?
+  endsAt                DateTime?
+  maxAttemptsPerStudent Int                  @default(1)
+  timeLimitMinutes      Int?
+  allowResume           Boolean              @default(true)
+  entryProfileMode      TestEntryProfileMode @default(EDUCATION)
+  publicTemplate        TestPublicTemplate   @default(STANDARD)
+  publicBranding        Json?
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @default(now()) @updatedAt
+  archivedAt            DateTime?
+  currentVersion        TestTopicVersion     @relation(fields: [tenantId, topicId, currentVersionId], references: [tenantId, topicId, id], onUpdate: Restrict)
+  createdBy             TenantMembership?    @relation(fields: [tenantId, createdByMembershipId], references: [tenantId, id], onDelete: Restrict, onUpdate: Restrict)
+  attempts              TestStudentAttempt[]
+  assignments           LinkAssignment[]
+  invitations           InvitationLink[]
+  jobs                  Job[]
+
+  @@id([tenantId, id])
+  @@unique([tenantId, topicId, id])
+  @@index([tenantId, archivedAt, createdAt])
+  @@map("test_public_links")
+}
+
+enum TestStudentAttemptStatus {
+  IN_PROGRESS
+  COMPLETED
+  EXPIRED
+}
+
+enum TestStudentGender {
+  MALE
+  FEMALE
+}
+
+enum TestStudentEducationLevel {
+  BASIC_GENERAL
+  SECONDARY_GENERAL
+  SECONDARY_SPECIAL
+  INCOMPLETE_HIGHER_FROM_YEAR_3
+  HIGHER
+}
+
+/// Link identity is stable. Its currentVersionId may change after the start.
+/// Consent and operator snapshots are retained with the attempt, independent of profile edits.
+model TestStudentAttempt {
+  tenantId                  Int
+  id                        Int                        @default(autoincrement())
+  topicId                   Int
+  linkId                    Int
+  versionId                 Int
+  attemptNumber             Int
+  status                    TestStudentAttemptStatus   @default(IN_PROGRESS)
+  studentName               String?
+  studentLastInitial        String?
+  studentMiddleInitial      String?
+  groupOrClass              String?
+  studentGender             TestStudentGender?
+  studentAge                Int?
+  studentResidence          String?
+  studentEducationLevel     TestStudentEducationLevel?
+  studentKeyHash            String
+  consentAcceptedAt         DateTime
+  consentVersion            String
+  consentTextSnapshot       String
+  operatorSnapshot          Json
+  policyVersionSnapshot     String?
+  policyPublishedAtSnapshot DateTime?
+  resumeToken               String                     @unique
+  startedAt                 DateTime                   @default(now())
+  expiresAt                 DateTime?
+  finishedAt                DateTime?
+  anonymizedAt              DateTime?
+  link                      TestPublicLink             @relation(fields: [tenantId, topicId, linkId], references: [tenantId, topicId, id], onUpdate: Restrict)
+  version                   TestTopicVersion           @relation(fields: [tenantId, topicId, versionId], references: [tenantId, topicId, id], onUpdate: Restrict)
+  answers                   TestStudentAnswer[]
+  analysis                  TestStudentAnalysis?
+  grants                    SupportGrant[]
+  jobs                      Job[]
+
+  @@id([tenantId, id])
+  @@unique([tenantId, versionId, id])
+  @@unique([tenantId, linkId, studentKeyHash, attemptNumber])
+  @@index([tenantId, linkId, startedAt])
+  @@index([tenantId, status, startedAt])
+  @@map("test_student_attempts")
+}
+
+model TestStudentAnswer {
+  tenantId              Int
+  attemptId             Int
+  versionId             Int
+  questionId            Int
+  questionTypeSnapshot  TestQuestionType
+  questionTitleSnapshot String
+  answerPayload         Json
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @default(now()) @updatedAt
+  attempt               TestStudentAttempt @relation(fields: [tenantId, versionId, attemptId], references: [tenantId, versionId, id], onDelete: Cascade, onUpdate: Restrict)
+  question              TestQuestion       @relation(fields: [tenantId, versionId, questionId], references: [tenantId, versionId, id], onUpdate: Restrict)
+
+  @@id([tenantId, attemptId, questionId])
+  @@map("test_student_answers")
+}
+
+enum TestStudentAnalysisStatus {
+  PENDING
+  READY
+  FAILED
+}
+
+enum TestStudentAnalysisProviderMode {
+  STUB
+  LLM
+  ALGORITHM
+  ALGORITHM_LLM
+}
+
+model TestStudentAnalysis {
+  tenantId        Int
+  attemptId       Int
+  promptVersionId Int?
+  providerMode    TestStudentAnalysisProviderMode @default(STUB)
+  status          TestStudentAnalysisStatus       @default(PENDING)
+  summary         Json?
+  rawText         String?
+  errorMessage    String?
+  generatedAt     DateTime?
+  createdAt       DateTime                        @default(now())
+  updatedAt       DateTime                        @default(now()) @updatedAt
+  attempt         TestStudentAttempt              @relation(fields: [tenantId, attemptId], references: [tenantId, id], onDelete: Cascade, onUpdate: Restrict)
+  promptVersion   AnalysisPromptVersion?          @relation(fields: [promptVersionId], references: [id], onDelete: Restrict)
+
+  @@id([tenantId, attemptId])
+  @@index([tenantId, status, generatedAt])
+  @@map("test_student_analyses")
+}
+
+model SupportGrant {
+  tenantId              Int
+  id                    Int                @default(autoincrement())
+  attemptId             Int
+  supportUserId         Int
+  grantedByMembershipId Int
+  reason                String
+  showResult            Boolean            @default(false)
+  showAnalysisStatus    Boolean            @default(false)
+  createdAt             DateTime           @default(now())
+  expiresAt             DateTime
+  revokedAt             DateTime?
+  attempt               TestStudentAttempt @relation(fields: [tenantId, attemptId], references: [tenantId, id], onUpdate: Restrict)
+  recipient             User               @relation(fields: [supportUserId], references: [id])
+  grantedBy             TenantMembership   @relation(fields: [tenantId, grantedByMembershipId], references: [tenantId, id], onUpdate: Restrict)
+
+  @@id([tenantId, id])
+  @@index([tenantId, supportUserId, expiresAt])
+  @@map("support_grants")
+}
+
+model PlatformAuditEvent {
+  id          Int      @id @default(autoincrement())
+  actorUserId Int?
+  action      String
+  entityType  String
+  entityId    String
+  changes     Json     @default("[]")
+  createdAt   DateTime @default(now())
+  actor       User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@map("platform_audit_events")
+}
+
+/// The resource key is a historical label and survives deletion. Do not copy answers or credentials.
+model TenantAuditEvent {
+  tenantId          Int
+  id                Int               @default(autoincrement())
+  actorUserId       Int?
+  actorMembershipId Int?
+  action            String
+  entityType        String
+  entityId          String
+  changes           Json              @default("[]")
+  createdAt         DateTime          @default(now())
+  tenant            Tenant            @relation(fields: [tenantId], references: [id], onUpdate: Restrict)
+  actor             User?             @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+  membership        TenantMembership? @relation(fields: [tenantId, actorMembershipId], references: [tenantId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([tenantId, id])
+  @@index([tenantId, createdAt])
+  @@index([tenantId, entityType, entityId, createdAt])
+  @@map("tenant_audit_events")
+}
+
+enum JobKind {
+  STUDENT_ANALYSIS
+  PROF_ORIENTATION_ENRICHMENT
+  TEST_GENERATION
+  ATTEMPT_PDF
+  LINK_XLSX
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+/// SQL requires exactly the resource appropriate to the kind.
+/// Only automatic attempt analysis may run without a requesting membership.
+model Job {
+  tenantId                Int
+  id                      Int                 @default(autoincrement())
+  operationId             String
+  kind                    JobKind
+  status                  JobStatus           @default(QUEUED)
+  requestedByMembershipId Int?
+  attemptId               Int?
+  topicId                 Int?
+  linkId                  Int?
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @default(now()) @updatedAt
+  requestedBy             TenantMembership?   @relation(fields: [tenantId, requestedByMembershipId], references: [tenantId, id], onDelete: Restrict, onUpdate: Restrict)
+  attempt                 TestStudentAttempt? @relation(fields: [tenantId, attemptId], references: [tenantId, id], onDelete: Restrict, onUpdate: Restrict)
+  topic                   TestTopic?          @relation(fields: [tenantId, topicId], references: [tenantId, id], onDelete: Restrict, onUpdate: Restrict)
+  link                    TestPublicLink?     @relation(fields: [tenantId, linkId], references: [tenantId, id], onDelete: Restrict, onUpdate: Restrict)
+  files                   TenantFile[]
+  usage                   UsageOperation?
+
+  @@id([tenantId, id])
+  @@unique([tenantId, operationId])
+  @@unique([tenantId, id, operationId])
+  @@index([tenantId, status, createdAt])
+  @@map("jobs")
+}
+
+enum FileKind {
+  PDF
+  XLSX
+  TEMP
+}
+
+model TenantFile {
+  tenantId   Int
+  id         Int       @default(autoincrement())
+  jobId      Int
+  storageKey String    @unique
+  kind       FileKind
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime?
+  job        Job       @relation(fields: [tenantId, jobId], references: [tenantId, id], onUpdate: Restrict)
+
+  @@id([tenantId, id])
+  @@index([tenantId, jobId])
+  @@map("tenant_files")
+}
+
+model Tariff {
+  id                 Int                  @id @default(autoincrement())
+  name               String
+  staffLimit         Int
+  attemptLimit       Int
+  aiLimit            Int
+  concurrentJobLimit Int
+  subscriptions      TenantSubscription[]
+  models             TariffModel[]
+
+  @@map("tariffs")
+}
+
+model AiModel {
+  id         Int                     @id @default(autoincrement())
+  provider   String
+  name       String
+  enabled    Boolean                 @default(false)
+  tariffs    TariffModel[]
+  prompts    AnalysisPromptVersion[]
+  operations UsageOperation[]
+
+  @@unique([provider, name])
+  @@map("ai_models")
+}
+
+model TariffModel {
+  tariffId Int
+  modelId  Int
+  tariff   Tariff  @relation(fields: [tariffId], references: [id])
+  model    AiModel @relation(fields: [modelId], references: [id])
+
+  @@id([tariffId, modelId])
+  @@map("tariff_models")
+}
+
+model TenantSubscription {
+  tenantId    Int       @id
+  tariffId    Int
+  startsAt    DateTime
+  endsAt      DateTime
+  confirmedAt DateTime?
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onUpdate: Restrict)
+  tariff      Tariff    @relation(fields: [tariffId], references: [id])
+
+  @@map("tenant_subscriptions")
+}
+
+enum UsageStatus {
+  RESERVED
+  CHARGED
+  RELEASED
+  RECONCILIATION_REQUIRED
+}
+
+/// One durable reservation per operation. Retries produce separate diagnostic events.
+model UsageOperation {
+  tenantId    Int
+  operationId String
+  jobId       Int
+  modelId     Int
+  status      UsageStatus          @default(RESERVED)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @default(now()) @updatedAt
+  job         Job                  @relation(fields: [tenantId, jobId, operationId], references: [tenantId, id, operationId], onUpdate: Restrict)
+  model       AiModel              @relation(fields: [modelId], references: [id])
+  events      TenantAiUsageEvent[]
+
+  @@id([tenantId, operationId])
+  @@unique([tenantId, jobId, operationId])
+  @@index([tenantId, createdAt, status])
+  @@map("usage_operations")
+}
+
+enum AiUsageStatus {
+  SUCCESS
+  FAILED
+}
+
+enum PlatformAiPurpose {
+  PROMPT_SIMULATION
+  CONNECTION_CHECK
+}
+
+model PlatformAiUsageEvent {
+  id               Int               @id @default(autoincrement())
+  actorUserId      Int?
+  purpose          PlatformAiPurpose
+  provider         String
+  requestedModel   String
+  actualModel      String?
+  status           AiUsageStatus
+  promptTokens     Int?
+  completionTokens Int?
+  totalTokens      Int?
+  cost             Decimal?          @db.Decimal(18, 8)
+  durationMs       Int
+  failureReason    String?
+  createdAt        DateTime          @default(now())
+  actor            User?             @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@map("platform_ai_usage_events")
+}
+
+model TenantAiUsageEvent {
+  tenantId         Int
+  id               Int            @default(autoincrement())
+  operationId      String
+  provider         String
+  requestedModel   String
+  actualModel      String?
+  status           AiUsageStatus
+  promptTokens     Int?
+  completionTokens Int?
+  totalTokens      Int?
+  cost             Decimal?       @db.Decimal(18, 8)
+  durationMs       Int
+  failureReason    String?
+  createdAt        DateTime       @default(now())
+  operation        UsageOperation @relation(fields: [tenantId, operationId], references: [tenantId, operationId], onUpdate: Restrict)
+
+  @@id([tenantId, id])
+  @@index([tenantId, operationId])
+  @@index([tenantId, createdAt])
+  @@map("tenant_ai_usage_events")
+}
