@@ -9,7 +9,10 @@ import type { RetiredKeys, VisualV1 } from './schema';
 
 export type { VisualIssue } from './issues';
 export type { AnswerError, Condition, Question, RetiredKeys, VisualV1 } from './schema';
-export { selectVisualProfile, validateVisualAnswers, validateVisualExamples } from './examples';
+export { validateVisualAnswers } from './answers';
+export { calculateVisualResult, selectVisualProfile } from './calculation';
+export type { VisualResult } from './calculation';
+export { validateVisualExamples } from './examples';
 
 type Validation = { ok: true; value: VisualV1; issues: [] } | { ok: false; issues: VisualIssue[] };
 
