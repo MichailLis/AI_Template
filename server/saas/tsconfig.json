@@ -11,5 +11,5 @@
     "declaration": false,
     "sourceMap": false
   },
-  "include": ["membership/**/*.ts", ".prisma/client/client.ts"]
+  "include": ["api/**/*.ts", "membership/**/*.ts", ".prisma/client/client.ts"]
 }

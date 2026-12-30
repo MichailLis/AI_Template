@@ -363,8 +363,8 @@ export const GATE_MUTATIONS = [
     description:
       'Change auth requiredRoutes in template/features.manifest.json to an unwired route',
     action: 'replace',
-    search: '"requiredRoutes": ["/login"],',
-    replace: '"requiredRoutes": ["/nonexistent-login-unwired"],',
+    search: '"requiredRoutes": ["/login",',
+    replace: '"requiredRoutes": ["/nonexistent-login-unwired",',
     requiredFile: 'server/openapi.json',
     skipReason: 'server/openapi.json is missing (requires gen:openapi)',
   },

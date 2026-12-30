@@ -1,7 +1,7 @@
 {
   "version": 1,
   "auth": {
-    "requiredRoutes": ["/login"],
+    "requiredRoutes": ["/login", "/workspaces", "/workspaces/:slug"],
     "requiredBackendModule": "AuthModule"
   },
   "publicRoutes": [
@@ -138,7 +138,8 @@
           "client/src/features/manage-privacy-policy",
           "client/src/widgets/admin-page-layout",
           "client/src/widgets/admin-settings-workspace",
-          "client/src/widgets/admin-users-workspace"
+          "client/src/widgets/admin-users-workspace",
+          "client/src/widgets/workspace-staff"
         ]
       },
       "backendFiles": [

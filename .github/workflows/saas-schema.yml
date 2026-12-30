@@ -29,6 +29,8 @@ jobs:
             test: rls.test.mjs
           - check: SaaS memberships (T01)
             test: membership.test.mjs
+          - check: SaaS HTTP isolation (T02, T04)
+            test: api.test.mjs
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -51,5 +53,11 @@ jobs:
         run: |
           npx tsc --project saas/tsconfig.json
           node --test saas/access.test.mjs
+      - name: Compile isolated HTTP API and verify OpenAPI generation
+        if: matrix.test == 'api.test.mjs'
+        working-directory: server
+        run: |
+          npx tsc --project saas/tsconfig.json
+          node saas/.prisma/build/api/main.js --openapi saas/.prisma/openapi.json
       - name: Run PostgreSQL integration test
         run: node --test server/saas/${{ matrix.test }}
