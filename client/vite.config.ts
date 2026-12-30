@@ -196,6 +196,7 @@ const runtimeApiDiscoveryPlugin = (): Plugin => ({
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), runtimeApiDiscoveryPlugin()],
+  server: { proxy: { '/saas': process.env.SAAS_PROXY_TARGET ?? 'http://127.0.0.1:3100' } },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
