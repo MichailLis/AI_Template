@@ -27,6 +27,8 @@ jobs:
             test: install.test.mjs
           - check: SaaS tenant isolation (T04)
             test: rls.test.mjs
+          - check: SaaS memberships (T01)
+            test: membership.test.mjs
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -43,5 +45,11 @@ jobs:
         run: |
           npx prisma validate --config saas/prisma.config.ts
           npx prisma generate --config saas/prisma.config.ts
+      - name: Compile the membership service and test the permission matrix
+        if: matrix.test == 'membership.test.mjs'
+        working-directory: server
+        run: |
+          npx tsc --project saas/tsconfig.json
+          node --test saas/access.test.mjs
       - name: Run PostgreSQL integration test
         run: node --test server/saas/${{ matrix.test }}
