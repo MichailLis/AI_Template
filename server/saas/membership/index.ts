@@ -14,7 +14,8 @@ import {
   snapshot,
   validateAccess,
 } from './store';
-import type { Actor, Action, Resource } from './types';
+import type { Action, Resource } from './types';
+import type { ActorSource } from './store';
 
 export { MembershipError } from './store';
 export { presets } from './access';
@@ -29,23 +30,23 @@ const change = z.discriminatedUnion('action', [
 export class Memberships {
   constructor(private readonly db: PrismaClient) {}
 
-  issueInitial(actor: Actor, input: unknown) {
+  issueInitial(actor: ActorSource, input: unknown) {
     return scoped(this.db, actor, true, (ctx) => issue(ctx, input, true));
   }
-  invite(actor: Actor, input: unknown) {
+  invite(actor: ActorSource, input: unknown) {
     return scoped(this.db, actor, true, (ctx) => issue(ctx, input, false));
   }
-  cancel(actor: Actor, invitationId: number) {
+  cancel(actor: ActorSource, invitationId: number) {
     return scoped(this.db, actor, true, (ctx) => {
       requireAdmin(ctx);
       return revokeInvitation(ctx, parse(id, invitationId));
     });
   }
-  accept(actor: Actor, token: string) {
+  accept(actor: ActorSource, token: string) {
     return scoped(this.db, actor, true, (ctx) => accept(ctx, token));
   }
 
-  change(actor: Actor, input: unknown) {
+  change(actor: ActorSource, input: unknown) {
     return scoped(this.db, actor, true, async (ctx) => {
       const { tx, tenantId } = ctx;
       const command = parse(change, input);
@@ -99,7 +100,7 @@ export class Memberships {
   }
 
   // Preview only. B1 must check and perform the protected operation in one transaction.
-  async can(actor: Actor, action: Action, resource: Resource = {}) {
+  async can(actor: ActorSource, action: Action, resource: Resource = {}) {
     try {
       return await scoped(this.db, actor, false, async (ctx) => {
         const { member, tenantId, tx } = ctx;
