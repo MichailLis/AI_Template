@@ -23,6 +23,7 @@ const AdminPublicLinksOrganizationsPage = lazy(
 const AdminSettingsPage = lazy(() => import('@/pages/admin/admin-settings-page'));
 const AdminTestsPage = lazy(() => import('@/pages/admin/admin-tests-page'));
 const AdminUsersPage = lazy(() => import('@/pages/admin/admin-users-page'));
+const WorkspacePage = lazy(() => import('@/pages/workspace'));
 const LoginPage = lazy(() => import('@/pages/login'));
 const PrivacyPage = lazy(() => import('@/pages/privacy'));
 const PublicTestEntryPage = lazy(() => import('@/pages/t/public-test-entry-page'));
@@ -59,6 +60,8 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/workspaces" element={<WorkspacePage />} />
+      <Route path="/workspaces/:slug" element={<WorkspacePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/t/:code" element={<PublicTestEntryPage />} />
@@ -96,10 +99,14 @@ function AppRoutes() {
 }
 
 function App() {
-  const [apiReady, setApiReady] = useState(Boolean(import.meta.env.VITE_API_URL));
+  const [apiReady, setApiReady] = useState(
+    () =>
+      Boolean(import.meta.env.VITE_API_URL) ||
+      /^\/workspaces(?:\/|$)/.test(window.location.pathname),
+  );
 
   useEffect(() => {
-    if (import.meta.env.VITE_API_URL) {
+    if (apiReady) {
       return;
     }
 
@@ -118,7 +125,7 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [apiReady]);
 
   if (!apiReady) {
     return (
