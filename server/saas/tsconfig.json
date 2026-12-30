@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": ".prisma/build",
+    "strict": true,
+    "incremental": false,
+    "tsBuildInfoFile": null,
+    "noEmitOnError": true,
+    "types": ["node"],
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": ["membership/**/*.ts", ".prisma/client/client.ts"]
+}
