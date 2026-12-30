@@ -113,4 +113,13 @@ export async function verifyConstraints(db) {
     ),
     { code: '23503' },
   );
+  return {
+    north: n,
+    south: s,
+    northTopic: a,
+    southTopic: b,
+    northVersion: v1,
+    northAttempt: start,
+    secondQuestion: second,
+  };
 }

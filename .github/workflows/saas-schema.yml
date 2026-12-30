@@ -18,7 +18,15 @@ permissions:
 
 jobs:
   install:
-    name: SaaS clean install (T08)
+    name: ${{ matrix.check }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: SaaS clean install (T08)
+            test: install.test.mjs
+          - check: SaaS tenant isolation (T04)
+            test: rls.test.mjs
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,5 +43,5 @@ jobs:
         run: |
           npx prisma validate --config saas/prisma.config.ts
           npx prisma generate --config saas/prisma.config.ts
-      - name: Compare two PostgreSQL installations and exercise constraints
-        run: node --test server/saas/install.test.mjs
+      - name: Run PostgreSQL integration test
+        run: node --test server/saas/${{ matrix.test }}
