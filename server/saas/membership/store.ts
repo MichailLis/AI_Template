@@ -68,15 +68,19 @@ type Identity = {
 export type Context = Actor & Identity & { tx: Prisma.TransactionClient; member: Member | null };
 
 // Identity comes from the authenticated server boundary, never from a submitted role or email.
+export type ActorSource = Actor | ((tx: Prisma.TransactionClient) => Promise<Actor>);
 export function scoped<T>(
   db: PrismaClient,
-  actor: Actor,
+  actor: ActorSource,
   writing: boolean,
   run: (ctx: Context) => Promise<T>,
 ) {
-  const { tenantId, userId } = parse(identity, actor);
   return db.$transaction(
     async (tx) => {
+      const { tenantId, userId } = parse(
+        identity,
+        typeof actor === 'function' ? await actor(tx) : actor,
+      );
       const [connection] = await tx.$queryRaw<{ role: string }[]>`
         SELECT current_user::text AS role,
           set_config('app.tenant_id',${String(tenantId)},true) AS tenant,
