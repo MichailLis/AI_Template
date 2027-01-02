@@ -88,7 +88,7 @@
     "typescript-eslint": "^8.77.0"
   },
   "overrides": {
-    "glob": "14.0.9",
+    "glob": "15.0.21",
     "minimatch": "11.0.28",
     "multer": "2.5.0",
     "mysql2": "3.27.0",
