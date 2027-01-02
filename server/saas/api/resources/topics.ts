@@ -4,7 +4,7 @@ import type { ActiveContext } from '../context';
 import { assignCreator, authorize, beforeRemoval, scope } from './access';
 import type { CreateTopicDto, RenameTopicDto, TopicDto } from './dto';
 
-const select = {
+export const select = {
   id: true,
   slug: true,
   title: true,
@@ -13,7 +13,7 @@ const select = {
   archivedAt: true,
 } as const;
 
-function view(row: Omit<TopicDto, 'archivedAt'> & { archivedAt: Date | null }): TopicDto {
+export function view(row: Omit<TopicDto, 'archivedAt'> & { archivedAt: Date | null }): TopicDto {
   return { ...row, archivedAt: row.archivedAt?.toISOString() ?? null };
 }
 
@@ -36,11 +36,15 @@ export async function getTopic(ctx: ActiveContext, topicId: number) {
   return view(topic);
 }
 
-export async function createTopic(ctx: ActiveContext, { title, slug }: CreateTopicDto) {
+export async function createTopic(
+  ctx: ActiveContext,
+  { title, slug }: CreateTopicDto,
+  sourceTemplateVersionId?: number,
+) {
   authorize(ctx, 'CREATE_TESTS', {});
   const { tenantId, tx } = ctx;
   const { id } = await tx.testTopic.create({
-    data: { tenantId, title, slug, createdByMembershipId: ctx.member.id },
+    data: { tenantId, title, slug, sourceTemplateVersionId, createdByMembershipId: ctx.member.id },
     select: { id: true },
   });
   const draft = await tx.testTopicVersion.create({
@@ -57,7 +61,11 @@ export async function createTopic(ctx: ActiveContext, { title, slug }: CreateTop
   return view(topic);
 }
 
-export async function draft(ctx: ActiveContext, topicId: number) {
+export async function draft(
+  ctx: ActiveContext,
+  topicId: number,
+  action: 'EDIT_TESTS' | 'PUBLISH_TESTS' = 'EDIT_TESTS',
+) {
   const topic = await ctx.tx.testTopic.findUniqueOrThrow({
     where: { tenantId_id: { tenantId: ctx.tenantId, id: topicId } },
     select: {
@@ -66,7 +74,7 @@ export async function draft(ctx: ActiveContext, topicId: number) {
       draftVersion: { select: { id: true, status: true, revision: true } },
     },
   });
-  authorize(ctx, 'EDIT_TESTS', { topicId });
+  authorize(ctx, action, { topicId });
   const version = topic.draftVersion;
   if (version?.status !== 'DRAFT' || version.id === topic.publishedVersionId)
     throw new ConflictException('DRAFT_UNAVAILABLE');
@@ -78,8 +86,9 @@ export async function editDraft(
   topicId: number,
   revision: number,
   title?: string,
+  action: 'EDIT_TESTS' | 'PUBLISH_TESTS' = 'EDIT_TESTS',
 ) {
-  const { version, archived } = await draft(ctx, topicId);
+  const { version, archived } = await draft(ctx, topicId, action);
   if (archived) throw new ConflictException('TOPIC_ARCHIVED');
   const { count } = await ctx.tx.testTopicVersion.updateMany({
     where: { tenantId: ctx.tenantId, topicId, id: version.id, status: 'DRAFT', revision },

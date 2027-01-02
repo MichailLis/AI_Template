@@ -31,6 +31,7 @@ function createApi(expire: () => void): WorkspaceApi {
     }
   }
   return {
+    checked,
     list: (signal) => checked(listWorkspaces({ signal })),
     staff: (slug, signal) => checked(workspaceStaff(encodeURIComponent(slug), { signal })),
     change: async (slug, input) => {

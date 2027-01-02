@@ -88,6 +88,12 @@ jobs:
       # verify:template regenerates the API client; a diff here means a DTO or dependency change
       # was committed without `npm run gen:api`. Checked in CI only: Linux checkouts are LF, so
       # the diff has no line-ending noise.
+      - name: Generate the isolated SaaS client and verify the student flow
+        run: |
+          (cd server && npx prisma generate --config saas/prisma.config.ts && npx tsc --project saas/tsconfig.json && node saas/.prisma/build/saas/api/main.js --openapi saas/.prisma/openapi.json)
+          (cd client && npx orval --config orval.saas.config.ts)
+          node --test scripts/e2e-workspaces.mjs
+
       - name: Generated API client is committed
         run: git diff --exit-code --stat -- client/src/shared/api
 

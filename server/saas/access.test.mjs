@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { allows, presets } from './.prisma/build/membership/access.js';
+import { allows, presets } from './.prisma/build/saas/membership/access.js';
 
 test('A0 • permissions and assigned resources are independent', () => {
   const staff = { role: 'STAFF', permissions: [], topics: [1], links: [2] };

@@ -1,10 +1,32 @@
-import { Body, Controller, Get, HttpCode, NotFoundException, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  NotFoundException,
+  Param,
+  Post,
+  UsePipes,
+} from '@nestjs/common';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { z } from 'zod';
+import { ZodValidationPipe } from 'nestjs-zod';
 import { PrismaClient } from '../.prisma/client/client';
-import { PublicAttempt, PublicEntry, TokenDto } from './dto';
+import { PublicAttempt, PublicEntry } from './dto';
+import { attemptWhere, withLink } from './student/context';
+import {
+  FinishStudentDto,
+  SaveStudentDto,
+  StartStudentDto,
+  StudentAccessDto,
+  StudentConsentDto,
+  StudentProgressDto,
+  StudentSessionDto,
+  StudentStartedDto,
+} from './student/dto';
+import { consent, resume, save, start } from './student/session';
 
 @Controller('t/:code')
+@UsePipes(ZodValidationPipe)
 export class StudentController {
   constructor(private readonly db: PrismaClient) {}
 
@@ -12,59 +34,63 @@ export class StudentController {
   @ApiOperation({ operationId: 'publicLink', summary: 'Заголовок опубликованного теста' })
   @ApiResponse({ status: 200, type: PublicEntry })
   entry(@Param('code') code: string) {
-    return this.lookup(code);
+    return withLink(this.db, code, async ({ link }) => ({ title: link.currentVersion.title }));
   }
 
   @Post('resume')
   @HttpCode(200)
   @ApiOperation({ operationId: 'publicAttempt', summary: 'Состояние попытки по коду и токену' })
   @ApiResponse({ status: 200, type: PublicAttempt })
-  resume(@Param('code') code: string, @Body() input: TokenDto) {
-    return this.lookup(
-      code,
-      z.strictObject({ token: z.string().min(1).max(512) }).parse(input).token,
-    );
+  resume(@Param('code') code: string, @Body() input: StudentAccessDto) {
+    return withLink(this.db, code, async (ctx) => {
+      if (!ctx.link.allowResume) throw new NotFoundException();
+      const attempt = await ctx.tx.testStudentAttempt.findFirstOrThrow({
+        where: attemptWhere(ctx, input.token),
+        select: { status: true, version: { select: { title: true, versionNumber: true } } },
+      });
+      return { ...attempt.version, status: attempt.status };
+    });
   }
 
-  private lookup(code: string, token?: string) {
-    return this.db.$transaction(
-      async (tx) => {
-        const [route] = await tx.$queryRaw<
-          { id: number | null }[]
-        >`SELECT public.api_link(${code}) AS id`;
-        if (!route.id) throw new NotFoundException();
-        const tenantId = route.id;
-        await tx.$queryRaw`SELECT set_config('app.tenant_id',${String(tenantId)},true)`;
-        const now = new Date();
-        const link = await tx.testPublicLink.findFirst({
-          where: {
-            tenantId,
-            shortCode: code,
-            isActive: true,
-            archivedAt: null,
-            currentVersion: { status: 'PUBLISHED', topic: { archivedAt: null } },
-            AND: [
-              { OR: [{ startsAt: null }, { startsAt: { lte: now } }] },
-              { OR: [{ endsAt: null }, { endsAt: { gt: now } }] },
-            ],
-          },
-          select: { id: true, currentVersion: { select: { title: true } } },
-        });
-        if (!link) throw new NotFoundException();
-        if (!token) return { title: link.currentVersion.title };
-        const attempt = await tx.testStudentAttempt.findFirst({
-          where: {
-            tenantId,
-            linkId: link.id,
-            resumeToken: token,
-            OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-          },
-          select: { status: true, version: { select: { title: true, versionNumber: true } } },
-        });
-        if (!attempt) throw new NotFoundException();
-        return { ...attempt.version, status: attempt.status };
-      },
-      { isolationLevel: 'RepeatableRead' },
-    );
+  @Get('consent')
+  @ApiOperation({ operationId: 'publicConsent', summary: 'Согласие для текущей версии теста' })
+  @ApiResponse({ status: 200, type: StudentConsentDto })
+  consent(@Param('code') code: string) {
+    return withLink(this.db, code, consent);
+  }
+
+  @Post('start')
+  @HttpCode(200)
+  @ApiOperation({ operationId: 'publicStart', summary: 'Начать попытку после согласия' })
+  @ApiResponse({ status: 200, type: StudentStartedDto })
+  start(@Param('code') code: string, @Body() input: StartStudentDto) {
+    return withLink(this.db, code, (ctx) => start(ctx, input));
+  }
+
+  @Post('session')
+  @HttpCode(200)
+  @ApiOperation({ operationId: 'publicSession', summary: 'Вопросы и ответы начатой попытки' })
+  @ApiResponse({ status: 200, type: StudentSessionDto })
+  session(@Param('code') code: string, @Body() input: StudentAccessDto) {
+    return withLink(this.db, code, (ctx) => resume(ctx, input.token));
+  }
+
+  @Post('save')
+  @HttpCode(200)
+  @ApiOperation({ operationId: 'publicSave', summary: 'Сохранить изменённые ответы' })
+  @ApiResponse({ status: 200, type: StudentProgressDto })
+  save(@Param('code') code: string, @Body() input: SaveStudentDto) {
+    return withLink(this.db, code, (ctx) => save(ctx, input));
+  }
+
+  @Post('finish')
+  @HttpCode(200)
+  @ApiOperation({
+    operationId: 'publicFinish',
+    summary: 'Завершить попытку с сохранёнными ответами',
+  })
+  @ApiResponse({ status: 200, type: StudentProgressDto })
+  finish(@Param('code') code: string, @Body() input: FinishStudentDto) {
+    return withLink(this.db, code, (ctx) => save(ctx, input));
   }
 }

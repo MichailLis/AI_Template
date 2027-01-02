@@ -7,6 +7,7 @@
   "publicRoutes": [
     "/privacy",
     "/t/:code",
+    "/t/:code/start",
     "/t/:code/session/:sessionToken",
     "/t/:code/result/:sessionToken"
   ],
@@ -423,6 +424,7 @@
           "client/src/widgets/admin-public-links-workspace",
           "client/src/widgets/admin-public-links-stats-workspace",
           "client/src/widgets/admin-education-organizations-workspace",
+          "client/src/widgets/saas-attempt",
           "client/src/widgets/public-test-workspace",
           "client/src/pages/t"
         ]

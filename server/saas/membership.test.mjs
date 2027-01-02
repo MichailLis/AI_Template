@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { test } from 'node:test';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from './.prisma/build/.prisma/client/client.js';
+import { PrismaClient } from './.prisma/build/saas/.prisma/client/client.js';
 import { fixture } from './fixture.mjs';
 import { install } from './install.mjs';
 
@@ -35,7 +35,7 @@ test('T01 • activation, assignments, revision conflicts and last administrator
   });
   try {
     await db.query("ALTER ROLE saas_app PASSWORD '" + appPassword + "'");
-    const { Memberships } = await import('./.prisma/build/membership/index.js');
+    const { Memberships } = await import('./.prisma/build/saas/membership/index.js');
     const service = new Memberships(app);
     const rows = async (sql, ...args) => (await db.query(sql, args)).rows;
     const one = async (...args) => (await rows(...args))[0];
