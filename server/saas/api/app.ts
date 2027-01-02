@@ -11,6 +11,8 @@ import { ZodError } from 'zod';
 import { Prisma, PrismaClient } from '../.prisma/client/client';
 import { MembershipError } from '../membership';
 import { AtGuard, AdminGuard, WorkspaceContext } from './context';
+import { Jobs } from './jobs';
+import { JobFilesController } from './job-files';
 import { AuthController } from './auth';
 import { PlatformController, StaffController } from './staff';
 import { StudentController } from './public';
@@ -54,6 +56,7 @@ export async function createApi(config: PoolConfig) {
       module: ApiModule,
       controllers: [
         AuthController,
+        JobFilesController,
         PlatformController,
         StaffController,
         StudentController,
@@ -61,6 +64,7 @@ export async function createApi(config: PoolConfig) {
       ],
       providers: [
         { provide: PrismaClient, useValue: db },
+        { provide: Jobs, useValue: new Jobs(db) },
         AtGuard,
         AdminGuard,
         WorkspaceContext,

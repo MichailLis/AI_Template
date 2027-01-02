@@ -53,6 +53,9 @@ jobs:
         run: |
           npx tsc --project saas/tsconfig.json
           node --test saas/access.test.mjs
+      - name: Check job isolation, retries and downloads (T02, T04)
+        if: matrix.test == 'membership.test.mjs'
+        run: node --test server/saas/jobs.test.mjs
       - name: Compile isolated HTTP API and verify OpenAPI generation
         if: matrix.test == 'api.test.mjs'
         working-directory: server
