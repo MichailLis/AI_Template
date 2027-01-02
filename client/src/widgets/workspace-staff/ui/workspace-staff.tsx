@@ -8,8 +8,10 @@ import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 
 import { useAcceptInvitation, useLogout } from '../model/actions';
+import { rights } from '../model/library';
 import { useDirectory, useTeam } from '../model/workspaces';
 
+import { LibraryView } from './library-view';
 import { StaffView } from './staff-view';
 
 import type { Workspace, WorkspaceApi } from '../model/types';
@@ -113,22 +115,58 @@ function ActiveWorkspace({
   refresh,
 }: ScopedProps & { userId: number; workspace: Workspace }) {
   const [notice, setNotice] = useState('');
+  const [library, setLibrary] = useState(false);
   const team = useTeam(api, userId, workspace);
   if (team.isPending || !team.isFetchedAfterMount) return <p role="status">Загружаем права…</p>;
   const self = team.data?.members.find((m) => m.id === team.data?.selfId);
   if (!team.data || !self || self.role !== workspace.role)
     return <Retry retry={() => void team.refetch()} />;
+  const visible = rights(self).visible;
+  const showLibrary = library && visible;
+  function denied() {
+    setLibrary(false);
+    setNotice('Доступ к тесту изменился. Проверьте права в кабинете.');
+    void refresh(true);
+  }
   return (
-    <StaffView
-      key={self.id + ':' + self.revision}
-      api={api}
-      refresh={refresh}
-      error={notice}
-      setError={setNotice}
-      team={team.data}
-      self={self}
-      workspace={workspace}
-    />
+    <>
+      {visible && (
+        <nav aria-label="Разделы кабинета" className={styles.toolbar.tabs}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className={showLibrary ? styles.toolbar.inactiveTab : styles.toolbar.activeTab}
+            aria-pressed={!showLibrary}
+            onClick={() => setLibrary(false)}
+          >
+            Права доступа
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className={showLibrary ? styles.toolbar.activeTab : styles.toolbar.inactiveTab}
+            aria-pressed={showLibrary}
+            onClick={() => setLibrary(true)}
+          >
+            Библиотека тестов
+          </Button>
+        </nav>
+      )}
+      {showLibrary ? (
+        <LibraryView key={self.id} scope={{ workspace, userId, self, api, refresh, denied }} />
+      ) : (
+        <StaffView
+          key={self.id + ':' + self.revision}
+          api={api}
+          refresh={refresh}
+          error={notice}
+          setError={setNotice}
+          team={team.data}
+          self={self}
+          workspace={workspace}
+        />
+      )}
+    </>
   );
 }
 

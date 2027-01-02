@@ -13,6 +13,7 @@ import type { Staff } from './workspace-staff.fixtures';
 
 function setup(overrides: Partial<WorkspaceApi> = {}, path = '/workspaces/north') {
   const api: WorkspaceApi = {
+    checked: (promise) => promise,
     list: async () => ({ userId: 31, workspaces: [north, south] }),
     staff: async (slug) => (slug === 'north' ? team : personal),
     change: vi.fn(),

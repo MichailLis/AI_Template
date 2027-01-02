@@ -4,12 +4,16 @@ on:
   pull_request:
     paths:
       - 'server/saas/**'
+      - 'server/src/tests/visual-v1/**'
+      - 'docs/superpowers/specs/2026-12-28-saas/project-work.example.json'
       - 'server/package*.json'
       - '.github/workflows/saas-schema.yml'
   push:
     branches: [main]
     paths:
       - 'server/saas/**'
+      - 'server/src/tests/visual-v1/**'
+      - 'docs/superpowers/specs/2026-12-28-saas/project-work.example.json'
       - 'server/package*.json'
       - '.github/workflows/saas-schema.yml'
 
@@ -31,6 +35,10 @@ jobs:
             test: membership.test.mjs
           - check: SaaS HTTP isolation (T02, T04)
             test: api.test.mjs
+          - check: SaaS library and publication (T05, T06)
+            test: library.test.mjs
+          - check: SaaS student versions (T05)
+            test: student.test.mjs
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -54,10 +62,10 @@ jobs:
           npx tsc --project saas/tsconfig.json
           node --test saas/access.test.mjs
       - name: Compile isolated HTTP API and verify OpenAPI generation
-        if: matrix.test == 'api.test.mjs'
+        if: matrix.test == 'api.test.mjs' || matrix.test == 'library.test.mjs' || matrix.test == 'student.test.mjs'
         working-directory: server
         run: |
           npx tsc --project saas/tsconfig.json
-          node saas/.prisma/build/api/main.js --openapi saas/.prisma/openapi.json
+          node saas/.prisma/build/saas/api/main.js --openapi saas/.prisma/openapi.json
       - name: Run PostgreSQL integration test
         run: node --test server/saas/${{ matrix.test }}

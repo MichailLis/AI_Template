@@ -18,6 +18,7 @@ export type Workspace = WorkspaceDto;
 export type Change = ChangeInput;
 
 export interface WorkspaceApi {
+  checked<T>(promise: Promise<T>): Promise<T>;
   list(signal: AbortSignal): Promise<WorkspaceList>;
   staff(slug: string, signal: AbortSignal): Promise<Team>;
   change(slug: string, input: Change): Promise<void>;

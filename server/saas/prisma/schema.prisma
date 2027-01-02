@@ -535,6 +535,7 @@ model TestStudentAttempt {
   linkId                    Int
   versionId                 Int
   attemptNumber             Int
+  revision                  Int                        @default(1)
   status                    TestStudentAttemptStatus   @default(IN_PROGRESS)
   studentName               String?
   studentLastInitial        String?

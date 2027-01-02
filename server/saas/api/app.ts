@@ -14,6 +14,7 @@ import { AtGuard, AdminGuard, WorkspaceContext } from './context';
 import { AuthController } from './auth';
 import { PlatformController, StaffController } from './staff';
 import { StudentController } from './public';
+import { LibraryController } from './library';
 import { TestsController } from './resources';
 
 const errors: Record<number, [string, string]> = {
@@ -58,6 +59,7 @@ export async function createApi(config: PoolConfig) {
         StaffController,
         StudentController,
         TestsController,
+        LibraryController,
       ],
       providers: [
         { provide: PrismaClient, useValue: db },

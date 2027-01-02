@@ -1,154 +1,77 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { randomBytes } from 'node:crypto';
-import { hash } from 'argon2';
-import { fixture } from './fixture.mjs';
-import { install } from './install.mjs';
+import { apiFixture } from './api-fixture.mjs';
 
 test('T02/T04 • live SaaS HTTP requests use scoped and revocable sessions', async (t) => {
-  const { project, password, port, db } = fixture(t);
-  await install({ project, password, demo: true });
-  await db.connect();
-  const appPassword = randomBytes(32).toString('hex');
-  let app;
-  try {
-    await db.query("ALTER ROLE saas_app PASSWORD '" + appPassword + "'");
-    const { createApi } = await import('./.prisma/build/api/app.js');
-    app = await createApi({
-      host: '127.0.0.1',
-      port,
-      user: 'saas_app',
-      password: appPassword,
-      database: 'saas_pilot',
-      max: 2,
-    });
-    await app.listen(0, '127.0.0.1');
-    const base = (await app.getUrl()) + '/saas';
-    const request = async (cookie, method, path, body, status = 200) => {
-      const response = await fetch(base + path, {
-        method,
-        headers: { cookie, 'content-type': 'application/json', 'x-saas-client': '1' },
-        body: JSON.stringify(body),
-      });
-      const value = await response.json();
-      assert.equal(
-        response.status,
-        status,
-        method + ' ' + path + ' ' + JSON.stringify(value.error),
-      );
-      if (status >= 400) {
-        assert.equal(value.success, false);
-        assert.equal(typeof value.error.code, 'string');
-        assert.equal(typeof value.error.message, 'string');
-      }
-      return { value, cookie: response.headers.get('set-cookie')?.split(';')[0] };
-    };
-    await request('', 'GET', '/auth/workspaces', undefined, 401);
-    const secret = randomBytes(18).toString('hex');
-    const encoded = await hash(secret);
-    const accounts = {};
-    for (const name of ['north', 'south', 'staff', 'platform']) {
-      const email = name + '@example.org';
-      const {
-        rows: [account],
-      } = await db.query(
-        `INSERT INTO users (email,name,password,role,"emailVerifiedAt") VALUES ($1,$2,$3,$4,now()) RETURNING id`,
-        [email, name, encoded, name === 'platform' ? 'ADMIN' : 'USER'],
-      );
-      const { cookie } = await request('', 'POST', '/auth/login', { email, password: secret });
-      assert.ok(cookie);
-      accounts[name] = { ...account, cookie };
-    }
-    const call = (who, method, path, body, status) =>
-      request(accounts[who].cookie, method, path, body, status).then((r) => r.value);
-    const list = (who) => call(who, 'GET', '/auth/workspaces');
-    assert.deepEqual((await list('platform')).workspaces, []);
-    await call('staff', 'GET', '/admin/platform/workspaces', undefined, 403);
-    const tenants = await call('platform', 'GET', '/admin/platform/workspaces');
-    assert.equal(tenants.length, 2);
-    for (const slug of ['north', 'south']) {
-      const { token } = await call(
-        'platform',
-        'POST',
-        '/admin/platform/workspaces/' + slug + '/initial',
-        { email: slug + '@example.org' },
-        201,
-      );
-      assert.deepEqual(await call(slug, 'POST', '/auth/accept', { token }), { slug });
-    }
-    const ws = (who, slug, method, tail, body, status) =>
-      call(who, method, '/workspaces/' + slug + '/' + tail, body, status);
-    await ws('platform', 'north', 'GET', 'staff', undefined, 404);
-    await ws('north', 'south', 'GET', 'topics', undefined, 404);
-    const create = (slug) => ws(slug, slug, 'POST', 'topics', { slug: 'same', title: slug }, 201);
-    const [n, s] = await Promise.all([create('north'), create('south')]);
-    for (const method of ['GET', 'PATCH', 'DELETE'])
-      await ws(
-        'north',
-        'north',
-        method,
-        'topics/' + s.id,
-        method === 'PATCH' ? { title: 'Other', revision: 1 } : undefined,
-        404,
-      );
-    for (const op of ['archive', 'restore'])
-      await ws('north', 'north', 'POST', 'topics/' + s.id + '/' + op, {}, 404);
-    assert.equal((await ws('south', 'south', 'GET', 'topics/' + s.id)).title, 'south');
-    const other = await exerciseResources(db, ws, request, n, s);
-    const grant = { permissions: ['EDIT_TESTS'], topics: [n.id], links: [] };
-    const invitation = await ws(
+  const { db, request, accounts, call, ws } = await apiFixture(t);
+  await ws('platform', 'north', 'GET', 'staff', undefined, 404);
+  await ws('north', 'south', 'GET', 'topics', undefined, 404);
+  const create = (slug) => ws(slug, slug, 'POST', 'topics', { slug: 'same', title: slug }, 201);
+  const [n, s] = await Promise.all([create('north'), create('south')]);
+  for (const method of ['GET', 'PATCH', 'DELETE'])
+    await ws(
       'north',
       'north',
-      'POST',
-      'invitations',
-      { email: 'staff@example.org', access: grant },
-      201,
+      method,
+      'topics/' + s.id,
+      method === 'PATCH' ? { title: 'Other', revision: 1 } : undefined,
+      404,
     );
-    await call('staff', 'POST', '/auth/accept', { token: invitation.token });
-    const ro = await ws('staff', 'north', 'GET', 'staff');
-    assert.equal(ro.members.length, 1);
-    assert.equal(ro.selfId, ro.members[0].id);
-    assert.equal(ro.userId, accounts.staff.id);
-    await ws('staff', 'north', 'GET', 'topics/' + n.id);
-    const foreign = 'topics/' + s.id;
-    await ws('staff', 'north', 'GET', foreign, undefined, 404);
-    await ws('staff', 'north', 'GET', foreign + '/questions', undefined, 404);
-    await ws('staff', 'north', 'POST', foreign + '/archive', {}, 404);
-    await ws('staff', 'north', 'POST', 'links', { topicId: s.id }, 404);
-    await ws('staff', 'north', 'GET', 'attempts?linkId=' + other.link.id, undefined, 404);
-    await ws('staff', 'north', 'DELETE', 'attempts/' + other.id, undefined, 404);
-    await ws('staff', 'north', 'GET', 'attempts', undefined, 403);
-    const change = {
-      membershipId: ro.selfId,
-      revision: ro.members[0].revision,
-      action: 'edit',
-      access: { ...grant, permissions: [] },
-    };
-    await ws('staff', 'north', 'PATCH', 'members', change, 403);
-    await ws('north', 'north', 'PATCH', 'members', change);
-    await ws('north', 'north', 'PATCH', 'members', change, 409);
-    await ws('staff', 'north', 'GET', 'topics/' + n.id, undefined, 403);
-    for (let i = 0; i < 5; i++) {
-      await Promise.all(
-        ['north', 'south'].map(async (slug) => {
-          const topics = await ws(slug, slug, 'GET', 'topics');
-          assert.deepEqual(
-            topics.map((topic) => topic.title),
-            [slug],
-          );
-        }),
-      );
-    }
-    await call('staff', 'POST', '/auth/logout', {});
-    await call('staff', 'GET', '/auth/workspaces', undefined, 401);
-    await db.query('UPDATE users SET "sessionsRevokedAt"=clock_timestamp() WHERE id=$1', [
-      accounts.north.id,
-    ]);
-    await ws('north', 'north', 'GET', 'topics', undefined, 401);
-  } finally {
-    await app?.close();
-    await db.end();
+  for (const op of ['archive', 'restore'])
+    await ws('north', 'north', 'POST', 'topics/' + s.id + '/' + op, {}, 404);
+  assert.equal((await ws('south', 'south', 'GET', 'topics/' + s.id)).title, 'south');
+  const other = await exerciseResources(db, ws, request, n, s);
+  const grant = { permissions: ['EDIT_TESTS'], topics: [n.id], links: [] };
+  const invitation = await ws(
+    'north',
+    'north',
+    'POST',
+    'invitations',
+    { email: 'staff@example.org', access: grant },
+    201,
+  );
+  await call('staff', 'POST', '/auth/accept', { token: invitation.token });
+  const ro = await ws('staff', 'north', 'GET', 'staff');
+  assert.equal(ro.members.length, 1);
+  assert.equal(ro.selfId, ro.members[0].id);
+  assert.equal(ro.userId, accounts.staff.id);
+  await ws('staff', 'north', 'GET', 'topics/' + n.id);
+  const foreign = 'topics/' + s.id;
+  await ws('staff', 'north', 'GET', foreign, undefined, 404);
+  await ws('staff', 'north', 'GET', foreign + '/questions', undefined, 404);
+  await ws('staff', 'north', 'POST', foreign + '/archive', {}, 404);
+  await ws('staff', 'north', 'POST', 'links', { topicId: s.id }, 404);
+  await ws('staff', 'north', 'GET', 'attempts?linkId=' + other.link.id, undefined, 404);
+  await ws('staff', 'north', 'DELETE', 'attempts/' + other.id, undefined, 404);
+  await ws('staff', 'north', 'GET', 'attempts', undefined, 403);
+  const change = {
+    membershipId: ro.selfId,
+    revision: ro.members[0].revision,
+    action: 'edit',
+    access: { ...grant, permissions: [] },
+  };
+  await ws('staff', 'north', 'PATCH', 'members', change, 403);
+  await ws('north', 'north', 'PATCH', 'members', change);
+  await ws('north', 'north', 'PATCH', 'members', change, 409);
+  await ws('staff', 'north', 'GET', 'topics/' + n.id, undefined, 403);
+  for (let i = 0; i < 5; i++) {
+    await Promise.all(
+      ['north', 'south'].map(async (slug) => {
+        const topics = await ws(slug, slug, 'GET', 'topics');
+        assert.deepEqual(
+          topics.map((topic) => topic.title),
+          [slug],
+        );
+      }),
+    );
   }
+  await call('staff', 'POST', '/auth/logout', {});
+  await call('staff', 'GET', '/auth/workspaces', undefined, 401);
+  await db.query('UPDATE users SET "sessionsRevokedAt"=clock_timestamp() WHERE id=$1', [
+    accounts.north.id,
+  ]);
+  await ws('north', 'north', 'GET', 'topics', undefined, 401);
 });
 
 async function exerciseResources(db, ws, request, n, s) {

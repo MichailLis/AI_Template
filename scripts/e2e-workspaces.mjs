@@ -1,3 +1,4 @@
+import { checkPublication } from './e2e-library.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
@@ -6,14 +7,14 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { fixture } from '../server/saas/fixture.mjs';
 import { install } from '../server/saas/install.mjs';
-import { createApi } from '../server/saas/.prisma/build/api/app.js';
+import { createApi } from '../server/saas/.prisma/build/saas/api/app.js';
 
 const clientRoot = fileURLToPath(new URL('../client/', import.meta.url));
 const { hash } = createRequire(new URL('../server/package.json', import.meta.url))('argon2');
 const { createServer } = createRequire(new URL('../client/package.json', import.meta.url))('vite');
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 
-test('T01/T10 • workspace sessions, invitations and immediate rights changes', async (t) => {
+test('T01/T05/T10 • publication, pinned student tab, invitations and rights changes', async (t) => {
   const { db, project, password, port } = fixture(t);
   await install({ project, password, demo: true });
   const dbSecret = randomBytes(32).toString('hex');
@@ -89,6 +90,7 @@ test('T01/T10 • workspace sessions, invitations and immediate rights changes',
     staff.setDefaultTimeout(35000);
     await staff.getByText(/Кабинетов пока нет/).waitFor();
     await admin.getByText('Север', { exact: true }).click();
+    await checkPublication(admin, browser, db);
     await button(admin, 'Пригласить').click();
     await admin.getByLabel('Электронная почта').fill('anna@example.org');
     await admin.getByLabel('Смотреть результаты').check();
