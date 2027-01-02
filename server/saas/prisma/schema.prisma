@@ -701,6 +701,8 @@ model Job {
   operationId             String
   kind                    JobKind
   status                  JobStatus           @default(QUEUED)
+  claimedBy               String?             @db.Uuid
+  summaryOnly             Boolean             @default(false)
   requestedByMembershipId Int?
   attemptId               Int?
   topicId                 Int?
@@ -732,6 +734,7 @@ model TenantFile {
   id         Int       @default(autoincrement())
   jobId      Int
   storageKey String    @unique
+  content    Bytes?
   kind       FileKind
   createdAt  DateTime  @default(now())
   expiresAt  DateTime?
